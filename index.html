@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AI Security Maturity Assessment</title>
-<meta name="description" content="A 12-minute AI security maturity assessment: 30 questions across 10 control domains, with an executive report, industry benchmark and roadmap. Runs entirely in your browser.">
+<meta name="description" content="A 12-minute AI security maturity assessment: about 30 questions across 10 control domains, with an executive report, industry benchmark and roadmap. Runs entirely in your browser.">
 <meta property="og:title" content="AI Security Maturity Assessment">
 <meta property="og:description" content="Benchmark your organization's AI security maturity in 12 minutes. No data leaves your browser.">
 <meta property="og:type" content="website">
@@ -208,6 +208,7 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .dr .nm{font-weight:600;font-size:15.5px;line-height:1.3}.dr .nm .st{margin-top:6px}
 .bar{position:relative;height:14px;background:var(--track);border-radius:7px}
 .bar i{position:absolute;inset-block:0;left:0;border-radius:7px;background:var(--c);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar .rg{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--ink);opacity:.14}
 .bar .pk{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;background:var(--ink)}
 .bar .tq{position:absolute;top:-4px;bottom:-4px;width:0;margin-left:-1px;border-left:2px dotted var(--mute)}
 .bl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
@@ -246,6 +247,162 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 @media(max-width:600px){.gc .num{font-size:72px}.gc .lv{margin-top:6px;font-size:12px;padding:4px 10px}.dr{grid-template-columns:minmax(0,1fr) 4.5em}.dr .bwrap{grid-column:1/-1;grid-row:2}.q{padding:16px}.ac{padding:20px}.pm .fig{min-height:380px}}
 @media(prefers-reduced-motion:reduce){.gauge .arc,.bar i{transition:none}}
 @media print{.gauge .gt{stroke:#E6E7EB}.gauge .gk{stroke:#0A0A0A}.gauge .gl{fill:#5b5f6a}.gauge .arc[filter]{display:none}.gc .lv{background:#fff}.hx{--bg:#fff;--ink:#0A0A0A;--mute:#5b5f6a;--rule:#e3e4e8;--track:#ececf0;--acc:#33469C;--t-ahead:#33469C;--t-behind:#A9491A;--t-crit:#B3172C;background:#fff!important;color:#0A0A0A}.hx::before{display:none}.hx .sub{color:#333}.tiles>div{background:#fff}.ac,.dc,.tl>div,.dr{break-inside:avoid}.pm{grid-template-columns:1fr 240px}.cards3{grid-template-columns:repeat(3,1fr)}.dgrid{grid-template-columns:1fr 1fr}.hxr{grid-template-columns:240px 1fr}.tiles{grid-template-columns:repeat(4,1fr)}.bar i{transition:none}}
+/* ===== v3 experience: focused question flow, live constellation, reveal, what-if ===== */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:clamp(24px,5vw,80px);align-items:start;max-width:1180px;margin:0 auto}
+.qm{min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);display:flex;flex-direction:column}
+.qtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:12px}
+.qtop b{color:var(--acc);font-weight:650}
+.qcard{flex:1;padding:28px 0 8px}
+
+.qtag{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.qt{font-size:clamp(24px,3vw,34px);font-weight:650;letter-spacing:-.025em;line-height:1.2;margin:0;text-wrap:pretty}
+.dial{position:relative;margin:40px 0 4px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dtrack{position:absolute;left:10%;right:10%;top:33px;height:6px;border-radius:3px;background:var(--track)}
+.dfill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#33469C,#E07A3F);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.stops{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stop{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:6px 2px 8px;min-height:auto;cursor:pointer;color:var(--mute);border-radius:14px}
+.stop:hover{border:0}
+.stop .k{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:650;background:var(--bg);border:2px solid var(--rule);color:var(--ink);transition:transform .2s cubic-bezier(.2,1.4,.4,1),border-color .2s,background .2s,box-shadow .3s;font-variant-numeric:tabular-nums}
+.stop .t{font-size:13.5px;font-weight:600;line-height:1.2;text-align:center}
+.stop:hover .k,.stop.pv .k{border-color:var(--sc);transform:scale(1.07)}
+.stop[aria-checked=true] .k{background:var(--sc);border-color:var(--sc);color:#fff;transform:scale(1.14);box-shadow:0 10px 28px -8px var(--sc)}
+.stop[aria-checked=true] .t{color:var(--ink)}
+.stop:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dread{min-height:84px;margin-top:22px;padding:16px 20px;border-radius:10px;background:var(--soft);border-left:3px solid var(--rsc,var(--rule));transition:border-color .25s}
+.dread b{display:block;font-size:16px;margin-bottom:4px}
+.dread p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
+.qcard .alt{margin-top:18px}
+.qcard .ctl{margin-top:14px}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);margin-top:24px;position:sticky;bottom:0;background:var(--bg);z-index:3}
+.qnav .kbd{margin:0;text-align:center}
+.qa{position:sticky;top:96px}
+.cst{position:relative;aspect-ratio:1/1;width:100%}
+.cst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cstl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.cstl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cst .pl{transform-box:fill-box;transform-origin:center;animation:pl 1.8s ease-out infinite}
+@keyframes pl{from{transform:scale(1);opacity:.55}to{transform:scale(2.8);opacity:0}}
+.cst .nw{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cst .shape{transition:d .4s}
+.ins .lbl{margin-bottom:6px}
+.ins h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;margin:0}
+.insg{display:flex;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin:28px 0 24px}
+.insg .big2{font-size:clamp(84px,11vw,128px);font-weight:700;letter-spacing:-.06em;line-height:.82;color:var(--acc);font-variant-numeric:tabular-nums}
+.insg .vs{font-size:14.5px;color:var(--mute);line-height:1.45}.insg .vs b{color:var(--ink);font-size:22px;display:block;letter-spacing:-.02em}
+.insl{list-style:none;padding:0;margin:0}
+.insl li{padding:16px 0 16px 30px;border-top:1px solid var(--rule);position:relative;font-size:16.5px;line-height:1.5}
+.insl li::before{content:"";position:absolute;left:4px;top:24px;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.reveal .gauge{animation:rvs 1s cubic-bezier(.2,.8,.2,1) both}
+.reveal .gauge .arc{transition-duration:1.9s;transition-delay:.45s}
+.reveal .kick,.reveal .verdict,.reveal .sub,.reveal .tiles>div,.reveal .chipsrow{animation:rvu .85s cubic-bezier(.2,.8,.2,1) both}
+.reveal .kick{animation-delay:.5s}.reveal .verdict{animation-delay:.85s}.reveal .sub{animation-delay:1.35s}
+.reveal .tiles>div:nth-child(1){animation-delay:1.65s}.reveal .tiles>div:nth-child(2){animation-delay:1.77s}.reveal .tiles>div:nth-child(3){animation-delay:1.89s}.reveal .tiles>div:nth-child(4){animation-delay:2.01s}.reveal .chipsrow{animation-delay:2.15s}
+@keyframes rvs{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes rvu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:40px}
+.wil{padding:28px;background:var(--bg)}
+.wil h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.025em}
+.wpre{gap:6px}.wpre button{min-height:40px;padding:6px 14px;font-size:14px;border-radius:999px}
+.wl{list-style:none;margin:16px 0 0;padding:0}
+.wl label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:15px}
+.wl input{width:18px;height:18px;margin:3px 0 0;accent-color:#33469C}
+.wl small{color:var(--mute);display:block;font-size:12.5px;margin-top:2px}
+.wl .gain{font-size:13px;font-weight:650;color:var(--t-ahead);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wir{padding:28px;display:flex;flex-direction:column;justify-content:center}
+.proj{display:grid;gap:22px}
+.pj .k{font-size:13px;color:var(--mute);font-weight:600}
+.pj .v{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:2px}
+.pj .v.sm{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em}
+.pj .v s{color:var(--mute);text-decoration:none;font-weight:500;font-size:.6em}
+.pj .v .ar{color:var(--mute);font-weight:400;margin:0 10px;font-size:.6em}
+.pj .v .up{color:#9DF0B5}
+.pjbar{height:10px;border-radius:5px;background:var(--track);position:relative;margin-top:12px}
+.pjbar i{position:absolute;inset-block:0;left:0;border-radius:5px;background:linear-gradient(90deg,#4B5FD0,#F08A4B);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pjbar b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:#fff;opacity:.85}
+@media(max-width:900px){.qz{grid-template-columns:minmax(0,1fr);gap:8px}.qa{position:relative;top:0;order:-1}.cst{aspect-ratio:auto;height:170px}.cstl{display:none}.qm{min-height:auto}.wi{grid-template-columns:minmax(0,1fr)}}
+.nl-s{display:none}
+/* board mode */
+.deck{position:fixed!important;inset:0;z-index:50;display:flex;flex-direction:column;background:#050506!important}
+.deck::before{display:none}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;font-size:13px;color:var(--mute)}
+.dtop .btns{gap:6px}.dtop button{min-height:40px;padding:6px 14px;font-size:14px}
+.dsl{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.dsl::-webkit-scrollbar{display:none}
+.dsl:focus{outline:none}.dsl:focus-visible .slide{border-color:rgba(157,171,242,.55)}
+.slw{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:grid;place-items:center;padding:6px 20px}
+.slide{--u:1cqi;container-type:inline-size;width:min(100%,calc((100vh - 150px)*16/9));width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:calc(var(--u)*4.6) calc(var(--u)*5.6) calc(var(--u)*3);border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(60% 70% at 8% -10%,rgba(51,70,156,.55),transparent 70%),radial-gradient(50% 60% at 105% 115%,rgba(224,122,63,.30),transparent 70%),#0A0A0A}
+.slide .sk{font-size:calc(var(--u)*1.25);color:var(--mute);font-weight:600;margin:0}
+.slide h2{font-size:calc(var(--u)*4.6);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:calc(var(--u)*1) 0 0;color:var(--ink)}
+.slide h3{font-size:calc(var(--u)*1.9);margin:0 0 calc(var(--u)*.6);color:var(--ink)}
+.slide p,.slide li{font-size:calc(var(--u)*1.55);line-height:1.5;color:#D5D8DF;margin:0}
+.sbody{flex:1;min-height:0;display:grid;gap:calc(var(--u)*3);margin-top:calc(var(--u)*3)}
+.s2c{grid-template-columns:1.25fr 1fr;align-items:center}.s3c{grid-template-columns:repeat(3,1fr)}
+.snum{font-size:calc(var(--u)*12);font-weight:700;letter-spacing:-.06em;line-height:.85;color:#fff;font-variant-numeric:tabular-nums}
+.snum small{font-size:calc(var(--u)*2);color:var(--mute);letter-spacing:0;font-weight:500;margin-left:calc(var(--u)*.6)}
+.spill{display:inline-block;font-size:calc(var(--u)*1.3);font-weight:600;padding:calc(var(--u)*.5) calc(var(--u)*1.2);border:1px solid var(--rule);border-radius:99px;margin-top:calc(var(--u)*1.4)}
+.scard{border:1px solid var(--rule);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.2);background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.scard .no{font-size:calc(var(--u)*3.4);font-weight:300;color:var(--acc);line-height:1}
+.scard small{font-size:calc(var(--u)*1.2);color:var(--mute)}
+.srow{display:grid;grid-template-columns:22% 1fr 7%;gap:calc(var(--u)*1.4);align-items:center;font-size:calc(var(--u)*1.3);color:#D5D8DF;padding:calc(var(--u)*.55) 0}
+.sbar{position:relative;height:calc(var(--u)*.9);border-radius:calc(var(--u)*.45);background:rgba(255,255,255,.1)}.sbar i{position:absolute;inset-block:0;left:0;border-radius:calc(var(--u)*.45)}.sbar b{position:absolute;top:calc(var(--u)*-.5);bottom:calc(var(--u)*-.5);width:calc(var(--u)*.2);background:#fff;margin-left:calc(var(--u)*-.1)}
+.sv{text-align:right;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.sbig{display:flex;align-items:baseline;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*5);font-weight:700;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}.sbig s{text-decoration:none;color:var(--mute);font-weight:500;font-size:.62em}.sbig em{font-style:normal;color:#9DF0B5}
+.sfig{position:relative;height:100%;min-height:0}.sfig svg{position:absolute;inset:0;width:100%;height:100%}
+.sol{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;gap:calc(var(--u)*1.6)}
+.sol li{counter-increment:d;display:grid;grid-template-columns:calc(var(--u)*4) 1fr;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*1.9);color:#fff;line-height:1.35}
+.sol li::before{content:counter(d);font-size:calc(var(--u)*2.6);font-weight:300;color:var(--acc);line-height:1.1}
+.sfoot{display:flex;justify-content:space-between;gap:calc(var(--u)*2);margin-top:calc(var(--u)*2);padding-top:calc(var(--u)*1.2);border-top:1px solid var(--rule);font-size:calc(var(--u)*1.05);color:var(--mute)}
+.dnav{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}
+.dnav button{min-width:56px}
+html.deck-open,html.deck-open body{overflow:hidden}
+@media print{html.deck-open body>*:not(#deck){display:none!important}html.deck-open .deck{position:static!important;display:block}html.deck-open .dtop,html.deck-open .dnav{display:none}html.deck-open .dsl{display:block;overflow:visible}html.deck-open .slw{display:block;padding:0;break-after:page;page:slides}html.deck-open .slide{width:100%;border-radius:0;border:0}}
+@media (max-width:720px) and (orientation:portrait){.slw{padding:4px 12px}.slide{--u:2.45cqi;aspect-ratio:auto;width:100%;height:100%;overflow-y:auto;padding:24px 20px 14px;border-radius:12px}.s2c,.s3c{grid-template-columns:1fr}.sbody{flex:none;gap:16px;margin:18px 0 20px}.sfig{height:auto;aspect-ratio:1;margin-bottom:10px}.sfoot{margin-top:auto}.srow{grid-template-columns:34% 1fr 9%}.slide{--u:max(2.9cqi,9.3px)}.slide h2{font-size:clamp(30px,9vw,38px)}.sfoot{font-size:11px}.dtop{padding-left:14px;padding-right:14px}.dtop>span:first-child{display:none}}
+@media (max-height:500px) and (orientation:landscape){.dtop{padding-top:4px;padding-bottom:4px}.dnav{display:none}.slide{width:min(100%,calc((100dvh - 62px)*16/9))}.slw{padding:2px 12px}}
+@page slides{size:A4 landscape;margin:0}
+/* v4 motion */
+.dial{--pos:10%}
+.thumb{position:absolute;top:6px;left:var(--pos);width:62px;height:62px;margin-left:-31px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.5),rgba(255,255,255,0) 58%),var(--tc,#33469C);box-shadow:0 12px 32px -8px var(--tc,#33469C),0 0 0 7px rgba(127,140,200,.14);
+  transition:left .55s cubic-bezier(.34,1.56,.64,1),background-color .3s,opacity .25s,transform .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:2;opacity:0;transform:scale(.5)}
+.dial.on .thumb{opacity:1;transform:none}
+.dial.drag .thumb{transition:opacity .2s,transform .2s;transform:scale(1.1)}
+.dial.drag{cursor:grabbing}
+.stop .k{width:40px;height:40px;margin-top:11px;font-size:15px;font-weight:600;color:var(--mute);border-width:1.5px}
+.stop:hover .k,.stop.pv .k{transform:scale(1.12);border-color:var(--sc);color:var(--ink)}
+.stop[aria-checked=true] .k{opacity:0;transform:none;box-shadow:none}
+.dtrack{top:34px}
+.ghost{position:absolute;left:0;right:0;pointer-events:none;animation:gout .32s cubic-bezier(.4,0,1,1) forwards;z-index:1}
+.ghost.b{animation-name:goutb}
+@keyframes gout{to{opacity:0;transform:translateY(-26px);filter:blur(6px)}}
+@keyframes goutb{to{opacity:0;transform:translateY(26px);filter:blur(6px)}}
+.qm{position:relative}
+.qcard.anim{animation:qin .55s .1s cubic-bezier(.2,.8,.2,1) both}
+.qcard.anim.back{animation-name:qinb}
+@keyframes qin{from{opacity:0;transform:translateY(30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes qinb{from{opacity:0;transform:translateY(-30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+main{position:relative;z-index:1}
+body::before{content:"";position:fixed;z-index:0;pointer-events:none;width:80vmax;height:80vmax;right:-30vmax;top:-30vmax;border-radius:50%;background:radial-gradient(closest-side,var(--aura,#33469C),transparent);opacity:0;transition:opacity .8s,background .8s;filter:blur(10px)}
+body.inq::before{opacity:.13}
+:root[data-theme=dark] body.inq::before{opacity:.3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body.inq::before{opacity:.3}}
+.qa svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:600px){.thumb{width:50px;height:50px;margin-left:-25px;top:5px;font-size:19px}.stop .k{width:34px;height:34px;margin-top:8px}.dtrack{top:28px}}
+@media(prefers-reduced-motion:reduce){.ghost{display:none}.thumb{transition:none}body::before{transition:none}}
+@media(max-width:600px){.cst{height:128px}.qcard{padding-top:14px}.qtag{margin-bottom:10px}.qtag .pill{font-size:12px;padding:3px 9px}.qnav{gap:8px}.qnav button{white-space:nowrap}.nl-l{display:none}.nl-s{display:inline}.dtrack{top:28px}.stop .t{font-size:12px}.qt{font-size:20px;line-height:1.25}.dial{margin-top:22px}.qnav .kbd{display:none}.wil,.wir{padding:20px}}
+fieldset legend .small{display:block;margin-top:2px}
+.chips label.cb input{position:absolute;opacity:0}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;margin-top:8px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px 20px;border-radius:10px;min-height:84px}
+.mode b{font-size:18px;letter-spacing:-.01em}.mode span{font-size:13.5px;color:var(--mute)}
+.mode.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.pri span{color:inherit;opacity:.75}
+.mode:disabled{opacity:.35;cursor:not-allowed}
+.qbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 18px;margin-bottom:28px;border:1px solid var(--rule);border-radius:10px;background:rgba(255,255,255,.04)}
+.qbar p{margin:0}
+@media(max-width:600px){.modes{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.qcard,.reveal *,.cst .pl,.cst .nw{animation:none!important}.dfill,.stop .k{transition:none}}
+@media print{.qz,.wi{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -267,10 +424,10 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
     <div>
       <p class="kick">AI Security Maturity Assessment</p>
       <h1>How secure is your organization's use of AI?</h1>
-      <p class="lead">A 12-minute maturity assessment covering AI usage, AI systems and AI agents. Thirty questions across ten control domains produce an executive report with your score, an industry benchmark, prioritized gaps and a roadmap.</p>
+      <p class="lead">A 12-minute maturity assessment covering AI usage, AI systems and AI agents. About thirty questions across ten control domains, tailored to how you use AI, produce an executive report with your score, an industry benchmark, prioritized gaps and a roadmap.</p>
       <div class="facts">
         <div><b>12–15</b><span>minutes</span></div>
-        <div><b>30</b><span>questions</span></div>
+        <div><b>29–32</b><span>questions, by AI footprint</span></div>
         <div><b>10</b><span>control domains</span></div>
         <div><b>0</b><span>data leaves your browser</span></div>
       </div>
@@ -303,12 +460,15 @@ a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
     <fieldset><legend>Industry</legend><div class="chips" id="ind"></div></fieldset>
     <fieldset><legend>Size</legend><div class="chips" id="size"></div></fieldset>
     <fieldset><legend>Highest level of AI use today</legend><div class="chips" id="foot"></div></fieldset>
+    <fieldset><legend>Main region of operation</legend><div class="chips" id="reg"></div></fieldset>
+    <fieldset><legend>What applies to you? <span class="mute small" style="font-weight:400">Questions that don’t apply are skipped.</span></legend><div class="chips" id="scope"></div></fieldset>
     <p class="mute small" style="margin:0 0 8px">By continuing you acknowledge that this is an informational self-assessment, not an audit or professional advice. <a href="#" id="termsLink">Terms of use</a>.</p>
-    <div class="nav"><button data-go="intro">Back</button><button class="btn" id="pNext" disabled>Continue to questions →</button></div>
+    <div class="modes" id="modes"><button class="mode" id="pQuick" disabled><b>Quick scan</b><span id="mQ">Critical controls only</span></button><button class="mode pri" id="pNext" disabled><b>Full assessment →</b><span id="mF">Every control in scope</span></button></div>
+    <div class="nav" style="position:static;border:0;padding-top:8px"><button data-go="intro">Back</button></div>
   </div></div>
 </section>
 
-<section class="view" id="quiz" hidden><div class="band"><div class="col" id="qBody"></div></div></section>
+<section class="view" id="quiz" hidden><div class="band" style="padding-top:clamp(20px,3vw,40px)"><div id="qBody"></div></div></section>
 <section class="view" id="report" hidden><div id="rBody"></div></section>
 </main>
 
@@ -320,7 +480,7 @@ const D=[
  {id:'vis',n:'Visibility & Shadow AI',s:'Visibility',why:'You cannot protect what you cannot see: tools, models, agents and data flows.',b:34},
  {id:'iam',n:'Identity & Access for AI',s:'Identity',why:'An over-permissioned agent is a super-user nobody appointed and nobody reviews.',b:32},
  {id:'dat',n:'Data Security & Privacy',s:'Data',why:'What goes into models, what the provider retains, and what AI exposes back.',b:40},
- {id:'io',n:'Prompt & Output Security',s:'Prompt/Output',why:'Prompt injection is not solved by a better prompt. It needs architectural controls.',b:28},
+ {id:'io',n:'Prompt, Context & Output Security',s:'Prompt/Context',why:'Prompt injection and memory poisoning are not solved by a better prompt. They need architectural controls.',b:28},
  {id:'agt',n:'Agents, Tools & MCP',s:'Agents/MCP',why:'Control what an agent may decide and execute, and which tools it can reach.',b:24},
  {id:'sup',n:'Models & Supply Chain',s:'Supply chain',why:'Vendors, models, open-source components and vector stores: layers you did not build.',b:30},
  {id:'dev',n:'Secure SDLC & Infrastructure',s:'SDLC/Infra',why:'Build security into design and development, not only into the pre-production test.',b:36},
@@ -331,7 +491,7 @@ const Q=[
  ['gov','An approved AI policy, including acceptable use, defines permitted and prohibited uses and is known to employees.','Implemented: management-approved, published, with an exception process and annual review.','GOV-01 · GOV-02 · GOV-08','G',1.5,1,'Approve a concise AI Security Policy and Acceptable Use Policy, publish them to all employees and connect them to an exception process.'],
  ['gov','Ownership is defined (cross-functional AI forum, CISO role, a business owner per system) and new AI tools require approval before use.','Implemented: every new tool or system goes through intake and approval, with a named business and technical owner.','GOV-03 · GOV-04 · GOV-07 · GOV-10','G',1,1,'Stand up an AI forum with Security, Legal, Data and IT, and a fast intake path for approving new tools.'],
  ['gov','Every AI system is risk-assessed and classified (data sensitivity, autonomy, business criticality) before deployment, with risks tracked in a risk register.','Implemented: risk tier drives mandatory controls; residual risk is formally accepted.','GOV-06 · RSK-01 · RSK-04 · RSK-09 · RSK-10','Mp',1,2,'Introduce a short AI risk-tiering template (data × autonomy × criticality) linked to the enterprise risk register.'],
- ['vis','A central, current inventory of AI tools, models and agents exists, with an owner for each.','Implemented: one inventory, updated automatically, covering SaaS AI, internal models and agents.','INV-01 · INV-06 · INV-07 · INV-09','Mp',1.5,1,'Build a central AI inventory (tools, models, agents, owners, risk tier) and make registration a condition of use.'],
+ ['vis','A central, current inventory of AI tools, models and agents exists, with an owner for each and a map of which data flows to which provider and region.','Implemented: one inventory, updated automatically, covering SaaS AI, internal models and agents, with data flows mapped for medium-risk systems and above.','INV-01 · INV-06 · INV-07 · INV-08 · INV-09 · DAT-14','Mp',1.5,1,'Build a central AI inventory (tools, models, agents, owners, risk tier, data flows) and make registration a condition of use.'],
  ['vis','Unsanctioned AI use is detected continuously: in the browser, inside existing SaaS and through API calls to AI providers.','Implemented: continuous discovery via SWG/CASB, browser or API telemetry, with periodic reporting and follow-up.','INV-02 · INV-03 · INV-04 · INV-05 · INV-10','Me',1.5,1,'Enable shadow-AI discovery through your SWG/CASB or browser controls, and offer sanctioned alternatives to the most-used tools.'],
  ['vis','Data flows into and out of AI systems are mapped: which data, which provider, which region.','Implemented: flow maps for every medium-risk system or above, updated on change.','INV-08 · DAT-14','Mp',1,2,'Map data flows for critical AI systems, including subprocessors and processing location.'],
  ['iam','Every agent or AI integration has a unique, managed non-human identity, with no shared credentials or personal accounts.','Implemented: each agent registered in IAM with a lifecycle (create, change, disable, delete).','IAM-01 · IAM-02 · IAM-10','Mg',1.5,2,'Issue a unique identity per agent and manage it as a non-human identity with an owner, expiry and lifecycle.'],
@@ -355,7 +515,7 @@ const Q=[
  ['mon','Logs of prompts, responses, tool invocations and agent actions are collected centrally and integrated with the SIEM and SOC.','Implemented: complete, searchable logs for every medium-risk system or above, available to the SOC.','MON-01 · MON-02 · MON-03 · MON-04 · MON-11 · AGT-16','Me',1.5,2,'Centralize logs of prompts, tool calls and agent actions and feed them to the SIEM.'],
  ['mon','Detection rules and alerts exist for AI attacks: prompt injection, data exfiltration, anomalous agent behavior.','Implemented: dedicated SOC use cases, tuned and measured.','MON-05 · MON-06 · MON-07 · MON-10','Me',1,3,'Develop SOC use cases for prompt injection, data exfiltration and agent behavioral drift.'],
  ['mon','An AI incident response plan with playbooks (compromised agent, data leakage, prompt injection) exists and was exercised in the last year.','Implemented: dedicated playbooks, rollback and shutdown capability, an annual exercise.','IR-01 · IR-03 · IR-04 · IR-05 · IR-11','Mg',1,2,'Write three baseline playbooks (compromised agent, leakage, prompt injection) and exercise them.'],
- ['hum','Employees have completed dedicated secure-AI training (what may be shared, verifying output, deepfakes) with periodic refreshers.','Implemented: annual dedicated training with measured participation and comprehension.','HUM-01 · HUM-02 · HUM-04 · HUM-05','G',1,1,'Launch short AI training for all employees: what may be shared, output verification, deepfakes.'],
+ ['hum','Employees have completed dedicated secure-AI training (what may be shared, verifying output, deepfakes), developers and data teams follow a dedicated track (OWASP LLM and Agentic Top 10), and both are refreshed periodically.','Implemented: annual role-based training with measured participation and comprehension.','HUM-01 · HUM-02 · HUM-03 · HUM-04 · HUM-05','G',1,1,'Launch role-based AI training: all employees (what may be shared, output verification, deepfakes) plus a developer track on OWASP LLM and Agentic Top 10.'],
  ['hum','Developers and data teams are trained on AI risks (OWASP LLM and Agentic Top 10, secure AI coding).','Implemented: a required learning path before working on AI systems.','HUM-03','G',1,2,'Train developers and data teams on OWASP LLM and Agentic Top 10 and on safe use of AI coding tools.'],
  ['hum','Human oversight is defined by risk level, accountability is assigned for critical AI-assisted decisions, and a channel exists to report misuse.','Implemented: oversight defined for every critical process, with an active reporting channel.','HUM-07 · HUM-08 · HUM-09','G',1,2,'Define human oversight and accountability for critical AI-assisted decisions, and open a reporting channel.']
 ].map((r,i)=>({id:'q'+(i+1),i:i+1,d:r[0],t:r[1],h:r[2],c:r[3],f:r[4],w:r[5],hz:r[6],r:r[7]}));
@@ -366,6 +526,16 @@ const ALPHA={gov:1,vis:.6,iam:.5,dat:.3,io:.8,agt:1,sup:.6,dev:.3,mon:.4,hum:.7}
 const A0=34.7,D0=39.1;
 const QX=[['AI policy & acceptable use','CISO','L'],['Ownership & approval process','CISO','L'],['Risk assessment & register','Risk','M'],['Central AI inventory','IT & Security','M'],['Shadow AI discovery','Security operations','L'],['AI data-flow mapping','Data & Privacy','M'],['Unique agent identities','IAM','M'],['Least privilege for agents','IAM','H'],['AI secrets in a vault','Platform','L'],['DLP for AI traffic','Data security','M'],['Vendor data terms','Legal & Procurement','L'],['Permission-aware RAG','App teams','H'],['Prompt-injection defense','AppSec','H'],['AI output validation','AppSec','M'],['AI gateway & guardrails','Platform','H'],['Agent autonomy & approvals','AI system owners','M'],['MCP & tool allowlist','Platform','L'],['Kill switch & sandboxing','Platform','M'],['AI vendor risk reviews','Third-party risk','M'],['Model provenance & AI-BOM','AppSec & MLOps','H'],['Model & vector store protection','Platform','M'],['AI threat modeling','AppSec','M'],['AI red teaming','Red team','M'],['AI infrastructure hardening','Cloud security','M'],['Central AI logging to SOC','SOC','M'],['AI detection rules','SOC','H'],['AI incident playbooks','Incident response','M'],['Employee AI training','Security awareness','L'],['Developer AI training','AppSec','L'],['Human oversight & reporting','Risk','M']];
 Q.forEach((q,i)=>{q.sh=QX[i][0];q.ow=QX[i][1];q.ef=QX[i][2]});
+QX[27][0]='Role-based AI training';QX[3][0]='AI inventory & data flows';Q[27].sh=QX[27][0];Q[3].sh=QX[3][0];
+for(const id of ['q6','q29'])Q.splice(Q.findIndex(q=>q.id===id),1);
+/* Added after the control-coverage review. cond: shown only to organizations that build AI or run agents. */
+Q.push(
+ {id:'q31',d:'agt',cond:1,t:'Every agent action is authorized at runtime in context (whom the agent acts for, which data, what the action does); agents acting on behalf of a user never exceed that user’s rights; agent-to-agent calls are authenticated.',h:'Implemented: a policy decision point evaluates each tool call (allow, constrain, verify or block), delegation is scoped and time-bound, and identity propagates end to end.',c:'AGT-04 · AGT-11 · IAM-08 · IAM-12 · MCP-06',f:'Mg',w:1.5,hz:2,r:'Put a runtime authorization layer in front of agent tool calls: decide per action in context, propagate the user’s identity and scope delegation between agents.',sh:'Runtime action authorization',ow:'IAM & Platform',ef:'H'},
+ {id:'q32',d:'io',cond:1,t:'Agent memory and retrieved context are protected from poisoning: writes to persistent memory are validated and attributable, memory is isolated per user and tenant, and it can be inspected, expired and purged.',h:'Implemented: memory writes are filtered and logged with their source, retention is defined, and poisoned entries can be found and removed.',c:'MEM-03 · MEM-04 · MEM-05 · MEM-06 · MEM-11',f:'Mg',w:1.5,hz:2,r:'Treat agent memory as untrusted input: validate and attribute every write, isolate it per user, set retention and keep the ability to purge poisoned entries.',sh:'Memory & context poisoning protection',ow:'AppSec',ef:'M'},
+ {id:'q33',d:'dev',t:'AI coding assistants and agentic developer tools are approved, run with restricted permissions (no unreviewed command execution or package installs), connect only to approved MCP servers, and their output passes code review, dependency and secret scanning.',h:'Implemented: an approved tool list with enforced settings, sandboxed terminals, and CI gates that catch hallucinated packages and leaked secrets.',c:'SDL-06 · SDL-10 · MCP-05 · OUT-04 · HUM-03',f:'Mg',w:1.5,hz:1,r:'Standardize AI coding tools: approved list, restricted auto-execution, approved MCP servers only, and CI checks for hallucinated packages and secrets.',sh:'AI coding assistants',ow:'AppSec & Platform',ef:'M'},
+ {id:'q34',d:'sup',cond:1,t:'Model changes (provider updates, version switches, prompt or guardrail changes) pass regression evaluation before production, guardrail effectiveness is measured continuously, and you can roll back.',h:'Implemented: an evaluation suite gates every model or prompt change, drift and guardrail bypass rates are tracked, and rollback has been tested.',c:'MOD-08 · MOD-09 · MON-09 · MON-12 · IR-08 · CMP-10',f:'Me',w:1,hz:2,r:'Gate model and prompt changes with a regression evaluation suite, track guardrail effectiveness over time and keep a tested rollback path.',sh:'Model change & continuous evaluation',ow:'MLOps & AppSec',ef:'M'}
+);
+const DO=D.map(d=>d.id);Q.sort((a,b)=>DO.indexOf(a.d)-DO.indexOf(b.d)||(+a.id.slice(1))-(+b.id.slice(1)));
 const EF={L:'Low effort',M:'Medium effort',H:'High effort'};
 const IND=[
  ['fin','Financial services & insurance',36,43.3,{io:.93,sup:1.25},'Medium',5,'Kiteworks 2026: AIGMS ≈36 (chart), DSMS 43.3; Forecast: 60% lack a centralized AI gateway; 40% isolated training environments vs 26% average.'],
@@ -388,14 +558,77 @@ const SIZE=[
 ];
 const BASIS={gov:'IBM 2026: 32% have AI policies, 38% approval processes; ISACA 2026: 38% comprehensive policy',vis:'Kiteworks 2026: 65% discovered shadow AI; Delinea 2026: under 1 in 3 validate AI/NHI inventory',iam:'IBM 2026: 40% apply access controls to AI; VentureBeat: 32% unique agent identity',dat:'Kiteworks 2026: data security maturity mean 39/100',io:'Cybersecurity Insiders 2026: 23% enforce inline; Kiteworks: 57% lack a central AI gateway',agt:'Kiteworks Forecast: 40% can terminate agents, 37% enforce purpose binding',sup:'Kiteworks Forecast: 77% cannot trace training-data provenance',dev:'IBM 2025: 22% run adversarial testing on AI',mon:'Kiteworks Forecast: 40% have AI anomaly detection; Schellman 2026: 44% AI IR procedures',hum:'Lenovo 2026: 31% of AI users get no employer training'};
 const fct=(a,d,dm)=>ALPHA[dm]*(a/A0)+(1-ALPHA[dm])*(d/D0);
-const median=(dm,base,i,z)=>clamp(Math.round(base*(i[4][dm]??fct(i[2],i[3],dm))*fct(z[2],z[3],dm)),5,92);
 const tq=m=>Math.min(95,Math.round(m*1.6+5));
+/* ===== Benchmark v2026.12: question-level adoption + latent-maturity simulation =====
+   QB[id] = [share of organizations at "Implemented" (level 3) or above, confidence, evidence].
+   Confidence sets the effective sample size used for uncertainty: High 400, Medium 150, Low 40 (Low = estimated). */
+const BV='v2026.12';
+const QB={
+ q1:[.42,'H','ISACA 2026: 38% formal, comprehensive AI policy; Schellman/CSA 2026: 57% formal AI governance policy'],
+ q2:[.38,'H','IBM 2026: 38% have AI approval processes; SANS 2026: 36% of practitioners see a formal AI risk program'],
+ q3:[.36,'M','SANS 2026: 36% of practitioners report a formal AI risk program (50% of leaders)'],
+ q4:[.25,'M','Delinea 2026: under 1 in 3 validate AI/NHI inventory; Cycode: 19% have complete visibility of AI use'],
+ q5:[.35,'M','Kiteworks 2026: 65% discovered shadow AI; Reco 2026: 80% of AI tools ungoverned'],
+ q7:[.32,'M','VentureBeat Pulse 2026: 32% give every agent its own scoped identity'],
+ q8:[.26,'M','Kiteworks 2026: 26% restrict agents to authorized tasks and data; 1Password: ~4 in 10 have agents reaching unapproved data'],
+ q9:[.45,'L','Estimated: mature general practice, no AI-specific survey found'],
+ q10:[.20,'M','Kiteworks: under one in five have automated DLP controls for AI'],
+ q11:[.45,'L','Estimated from vendor-contract practice; no direct survey found'],
+ q12:[.30,'L','Estimated; 1Password 2026: agents touch about twice the data that was approved'],
+ q13:[.19,'M','IANS 2026: 19% have prompt-injection detection and defenses'],
+ q14:[.15,'M','IANS 2026: 15% have output filtering or response guardrails'],
+ q15:[.30,'M','Kiteworks 2026: 43% have a centralized AI gateway; Cybersecurity Insiders 2026: 23% enforce inline'],
+ q16:[.28,'M','Kiteworks 2026: 26% purpose binding; Cisco 2025: 31% fully equipped to control and secure agents'],
+ q17:[.20,'M','Reco 2026: 80% of AI tools, including MCP servers, are ungoverned'],
+ q18:[.40,'M','Kiteworks 2026 Forecast: 40% can terminate agents (kill switch)'],
+ q19:[.42,'H','Drata 2026: 42% have a standard process for third-party AI risk'],
+ q20:[.23,'M','Kiteworks 2026 Forecast: 77% cannot trace training-data provenance'],
+ q21:[.40,'M','IBM 2026: 40% apply access controls to AI models and data'],
+ q22:[.35,'L','Estimated; HackerOne 2026: 66% formally security-test most AI systems (leaders)'],
+ q23:[.20,'M','IANS 2026: 16% AI red teaming; 29% have run adversarial testing'],
+ q24:[.50,'L','Estimated: AI infrastructure usually inherits cloud hardening programs'],
+ q25:[.31,'M','IANS 2026: 31% use prompt logging and monitoring'],
+ q26:[.30,'M','Kiteworks 2026 Forecast: 40% have AI anomaly detection; SANS 2026: 63% report shortcomings in AI threat detection'],
+ q27:[.20,'M','Schellman/CSA 2026: 44% have AI IR procedures; ISACA 2026: 8% exercise them regularly'],
+ q28:[.30,'M','QA 2026: 25% received dedicated AI-risk training; Riskonnect 2026: 46% trained to evaluate AI output'],
+ q30:[.45,'M','Riskonnect 2026: 66% trained on AI oversight roles and accountability'],
+ q31:[.15,'L','Estimated below purpose binding (26%): per-action runtime authorization is rarer still'],
+ q32:[.12,'L','Estimated: no survey measures memory-poisoning controls yet'],
+ q33:[.25,'M','Black Duck 2026 (n=831): 30% fully govern AI coding assistants; Checkmarx 2026: 18% have policies'],
+ q34:[.20,'L','Estimated; IANS 2026: regression testing of AI is not yet a repeatable practice']
+};
+const NEFF={H:400,M:150,L:40},CONF={H:'High',M:'Medium',L:'Low'};
+const REG=[['na','North America',1,1,'Medium','Most survey samples are US-weighted.'],['eu','Europe (EU / UK)',1.04,.93,'Low','Digitate 2026: European enterprises emphasize AI governance; Cisco 2025: 3% of European organizations reach mature cyber readiness vs 4% globally.'],['il','Israel',1,1,'Low','No published enterprise AI-security survey for Israel was found; global figures are used.'],['apac','Asia-Pacific',1,1,'Low','No regional split found; global figures are used.'],['other','Other / global',1,1,'Medium','Global survey figures.']];
+function invN(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416];
+  const pl=.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+  q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function mb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seedOf(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+const SIMN=2000,FN=['G','Mp','Me','Mg'];
+function simulate(key,qs,fd,shift){
+  const rnd=mb(seedOf(key+'|'+shift)),nrm=()=>{let t=0;for(let i=0;i<12;i++)t+=rnd();return t-6};
+  const th=qs.map(q=>{const[p0,cf]=QB[q.id],se=Math.sqrt(p0*(1-p0)/NEFF[cf]),p=Math.min(.95,Math.max(.02,(p0+shift*1.2816*se)*fd[q.d])),t3=invN(1-p);return[t3-.8,t3-.3,t3,t3+.9]});
+  const out=[];
+  for(let k=0;k<SIMN;k++){const z=nrm(),n={},m={};
+    for(let i=0;i<qs.length;i++){const q=qs[i],y=.6*z+.8*nrm(),t=th[i],lv=y>=t[3]?4:y>=t[2]?3:y>=t[1]?2:y>=t[0]?1:0;n[q.d]=(n[q.d]||0)+lv*q.w;m[q.d]=(m[q.d]||0)+4*q.w;n[q.f]=(n[q.f]||0)+lv*q.w;m[q.f]=(m[q.f]||0)+4*q.w}
+    out.push({d:D.map(x=>m[x.id]?Math.round(n[x.id]/m[x.id]*100):null),f:FN.map(x=>m[x]?Math.round(n[x]/m[x]*100):null)})}
+  return out}
+const pct=(arr,q)=>{const a=[...arr].sort((x,y)=>x-y);return a[Math.round(q*(a.length-1))]};
+const rankOf=(arr,v)=>{let lo=0,eq=0;for(const x of arr){if(x<v)lo++;else if(x===v)eq++}return Math.round(100*(lo+eq/2)/arr.length)};
+const SIMC=new Map();
+function peerSims(ind,sz,rg){
+  const sc=scopeOf(S.p),def=DEFSCOPE[S.p.foot||'agents']||DEFSCOPE.agents,cust=SCOPE.some(([k])=>!!sc[k]!==!!def[k]);
+  const key=[ind[0],sz[0],rg[0],S.p.foot||'use'].join('|')+(cust?'|s'+SCOPE.map(([k])=>sc[k]?1:0).join(''):'')+(S.p.mode==='quick'?'|quick':'');if(SIMC.has(key))return SIMC.get(key);
+  const fd={};D.forEach(d=>{fd[d.id]=(ind[4][d.id]??fct(ind[2],ind[3],d.id))*fct(sz[2],sz[3],d.id)*(ALPHA[d.id]*rg[2]+(1-ALPHA[d.id])*rg[3])});
+  const qs=VQ(),v={key,mid:simulate(key,qs,fd,0),lo:simulate(key,qs,fd,-1),hi:simulate(key,qs,fd,1)};SIMC.set(key,v);return v}
+const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
 const FOOT=[['use','Using GenAI tools & copilots',28],['build','Building AI apps or RAG',55],['agents','Agents in production',80]];
-const SCALE=[['0','Absent','No control'],['1','Ad hoc','Partial, informal'],['2','Defined','Documented, partly applied'],['3','Implemented','Enforced across most of the org'],['4','Optimized','Automated and measured']];
+const SCALE=[['0','Absent','No control'],['1','Ad hoc','Partial, informal'],['2','Defined','Documented, partly applied'],['3','Implemented','Enforced across most of the org'],['4','Optimized','Automated, measured, tested in the last 12 months']];
 const LV=[['1','Basic','Initial protections, no complete framework'],['2','Defined','Defined controls, ownership and approval'],['3','Managed','Periodic testing, monitoring, enforcement'],['4','Automated','Automation and continuous monitoring'],['5','Adaptive','Dynamic controls that adjust to risk and behavior']];
 const NIST={G:'Govern',Mp:'Map',Me:'Measure',Mg:'Manage'};
 const HZ={1:'0–30 days',2:'30–90 days',3:'90–180 days'};
-const DEMO={p:{org:'Sample Organization',ind:'fin',size:'m',foot:'agents'},a:{q1:'3',q2:'2',q3:'2',q4:'1',q5:'2',q6:'1',q7:'1',q8:'1',q9:'3',q10:'2',q11:'3',q12:'1',q13:'1',q14:'2',q15:'1',q16:'1',q17:'dk',q18:'0',q19:'2',q20:'1',q21:'2',q22:'1',q23:'1',q24:'3',q25:'1',q26:'0',q27:'1',q28:'2',q29:'1',q30:'2'}};
+const DEMO={p:{org:'Sample Organization',ind:'fin',size:'m',foot:'agents',reg:'il'},a:{q31:'1',q32:'0',q33:'2',q34:'1',q1:'3',q2:'2',q3:'2',q4:'1',q5:'2',q6:'1',q7:'1',q8:'1',q9:'3',q10:'2',q11:'3',q12:'1',q13:'1',q14:'2',q15:'1',q16:'1',q17:'dk',q18:'0',q19:'2',q20:'1',q21:'2',q22:'1',q23:'1',q24:'3',q25:'1',q26:'0',q27:'1',q28:'2',q29:'1',q30:'2'}};
 
 const LEGAL=`<ul>
 <li><b>Informational self-assessment only.</b> Results reflect the answers provided and have not been independently verified. They are not an audit, certification, attestation or assurance opinion, and do not demonstrate compliance with any law, regulation or standard, including the EU AI Act, ISO/IEC 42001 or the NIST AI RMF.</li>
@@ -410,20 +643,31 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const mix=t=>{t=clamp(t,0,1);const A=[51,70,156],B=[224,122,63];return'rgb('+A.map((a,i)=>Math.round(a+(B[i]-a)*t)).join(',')+')'};
-const blank=()=>({p:{org:'',ind:'',size:'',foot:''},a:{},step:0,view:'intro',demo:false});
+const blank=()=>({p:{org:'',ind:'',size:'',foot:'',reg:''},a:{},step:0,view:'intro',demo:false});
 let S=blank();
 /* Validate anything loaded from storage or pasted JSON: whitelist keys and values, cap text length. */
 const VALS=['0','1','2','3','4','dk','na'];
+/* Adaptive scope: questions that only apply when the organization has the matching AI footprint. a=agents, r=RAG/copilots on internal data, m=own models, c=AI coding assistants */
+const SCOPE=[['a','AI agents with access to tools or data'],['r','Copilots or RAG on internal data'],['m','Models we train, fine-tune or host'],['c','Developers use AI coding assistants']];
+const REQ={q16:'a',q17:'a',q18:'a',q31:'a',q32:'a',q12:'r',q21:'rm',q20:'m',q34:'m',q33:'c'};
+const DEFSCOPE={use:{a:false,r:false,m:false,c:true},build:{a:false,r:true,m:true,c:true},agents:{a:true,r:true,m:true,c:true}};
 function clean(j){
   const a={},src=j&&typeof j.a==='object'&&j.a?j.a:{},p0=j&&typeof j.p==='object'&&j.p?j.p:{};
   for(const q of Q){const v=src[q.id];if(typeof v==='string'&&VALS.includes(v))a[q.id]=v}
   const pick=(v,l)=>typeof v==='string'&&l.some(x=>x[0]===v)?v:'';
-  return{p:{org:typeof p0.org==='string'?p0.org.slice(0,80):'',ind:pick(p0.ind,IND),size:pick(p0.size,SIZE),foot:pick(p0.foot,FOOT)},a};
+  return{p:{org:typeof p0.org==='string'?p0.org.slice(0,80):'',ind:pick(p0.ind,IND),size:pick(p0.size,SIZE),foot:pick(p0.foot,FOOT),reg:pick(p0.reg,REG),...(p0.scope&&typeof p0.scope==='object'?{scope:Object.fromEntries(SCOPE.map(([k])=>[k,p0.scope[k]===true]))}:{}),mode:p0.mode==='quick'?'quick':'full'},a};
 }
-try{const j=JSON.parse(localStorage.getItem(K));if(j&&typeof j==='object'){const c=clean(j);const st=Number.isInteger(j.step)?clamp(j.step,0,D.length-1):0;const vw=['intro','profile','quiz','report'].includes(j.view)?j.view:'intro';
-  S={...blank(),...c,step:st,view:(vw==='quiz'||vw==='report')&&!(c.p.ind&&c.p.size&&c.p.foot)?'profile':vw}}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(K));if(j&&typeof j==='object'){const c=clean(j);const st=Number.isInteger(j.step)?clamp(j.step,0,Q.length-1):0;const vw=['intro','profile','quiz','report'].includes(j.view)?j.view:'intro';
+  S={...blank(),...c,step:st,view:(vw==='quiz'||vw==='report')&&!(c.p.ind&&c.p.size&&c.p.foot&&c.p.reg)?'profile':vw}}}catch(e){}
 const save=()=>{if(S.demo)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const answered=()=>Q.filter(q=>S.a[q.id]!=null).length;
+const QUICK=['q1','q4','q5','q7','q8','q10','q12','q13','q32','q16','q17','q31','q33','q25','q19','q28'];
+const scopeOf=p=>p.scope&&typeof p.scope==='object'?p.scope:(DEFSCOPE[p.foot]||DEFSCOPE.agents);
+const visIn=(q,p)=>{const sc=scopeOf(p),rq=REQ[q.id];if(rq&&![...rq].some(k=>sc[k]))return false;return p.mode!=='quick'||QUICK.includes(q.id)};
+const vis=q=>visIn(q,S.p);
+/* Read-only copy of the benchmark inputs, so the model can be audited and reproduced outside the page. */
+window.AISEC_BENCHMARK=Object.freeze({version:BV,questions:Q.map(q=>({id:q.id,domain:q.d,weight:q.w,nist:q.f,conditional:!!q.cond})),requires:REQ,quick:QUICK,defaultScope:DEFSCOPE,evidence:QB,industry:IND,size:SIZE,region:REG,alpha:ALPHA,means:[A0,D0],samples:SIMN});
+const VQ=()=>Q.filter(vis);
+const answered=()=>VQ().filter(q=>S.a[q.id]!=null).length;
 
 /* ---------- charts ---------- */
 const obs=new Map(),draws=new Map();
@@ -481,7 +725,10 @@ function position(el,r){
     const lx=left?px-16:px+16,an=left?'end':'start';
     o+=`<text x="${lx}" y="${lb}" text-anchor="${an}" font-size="${sm?12:13}" font-weight="600" fill="var(--ink)">Peers ${r.bo}</text><text x="${lx}" y="${ll}" text-anchor="${an}" font-size="${sm?12:13}" fill="var(--mute)">Top 25% ${r.lo}</text>`;
     o+=`<circle cx="${px}" cy="${yo}" r="22" fill="var(--acc)" fill-opacity=".18"/><circle cx="${px}" cy="${yo}" r="10" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
-    const lab=(r.demo?'Sample org':'You')+' · '+r.o,tw=lab.length*7.6+24,above=yo-T>52,ty=above?yo-46:yo+26,tx=Math.max(L+4,Math.min(L+w-tw-4,px-tw/2));
+    const lab=(r.demo?'Sample org':'You')+' · '+r.o,tw=lab.length*7.6+24,tx=Math.max(L+4,Math.min(L+w-tw-4,px-tw/2));
+    const fsz=sm?12:13,boxes=[[lx,lb,`Peers ${r.bo}`],[lx,ll,`Top 25% ${r.lo}`]].map(([x,y,t])=>{const wd=t.length*fsz*.6;return[an==='end'?x-wd:x,y-fsz,wd,fsz+4]});
+    const hit=y=>boxes.some(([bx,by,bw,bh])=>tx<bx+bw&&tx+tw>bx&&y<by+bh&&y+28>by);
+    const cand=[yo-46,yo+26,yo-80,yo+60].filter(y=>y>=T+2&&y+28<=T+h-2),ty=cand.find(y=>!hit(y))??cand[0]??Math.max(T+2,yo-46);
     o+=`<rect x="${tx}" y="${ty}" width="${tw}" height="28" rx="14" fill="var(--ink)"/><text x="${tx+tw/2}" y="${ty+19}" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--bg)">${lab}</text>`;
     s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=cv(o,s);
   });
@@ -491,44 +738,164 @@ function position(el,r){
 function show(v){S.view=v;save();document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);render();window.scrollTo(0,0)}
 function head(){
   const v=S.view,a=answered();
-  $('.top').classList.toggle('dk',v==='intro'||v==='report');
-  $('#prog').style.width=(v==='report'?100:v==='quiz'?Math.round(a/Q.length*100):v==='profile'?3:0)+'%';
-  $('#stepLbl').textContent=v==='quiz'?`Domain ${S.step+1} of ${D.length} · ${a}/${Q.length} answered`:v==='report'?(S.demo?'Sample report':'Assessment report'):'';
+  $('.top').classList.toggle('dk',v==='intro'||v==='report');document.body.classList.toggle('inq',v==='quiz'||v==='profile');document.documentElement.style.setProperty('--aura',mix(v==='quiz'?a/Math.max(1,VQ().length):0));
+  $('#prog').style.width=(v==='report'?100:v==='quiz'?Math.round(a/VQ().length*100):v==='profile'?3:0)+'%';
+  $('#stepLbl').textContent=v==='quiz'?`Question ${Math.min(S.step+1,VQ().length)} of ${VQ().length} · ${a} answered`:v==='report'?(S.demo?'Sample report':'Assessment report'):'';
 }
 function render(){
   head();const v=S.view;
-  if(v==='intro'){$('#resume').hidden=!(answered()&&!S.demo);radar($('#introFig'),[{v:D.map(d=>tq(d.b)),st:'var(--mute)',dash:'2 3',sw:1},{v:D.map(d=>d.b),st:'var(--ink)',dash:'5 4'},{v:[62,40,30,55,28,18,35,50,38,58],fill:'var(--acc)',fo:.16,st:'var(--acc)',sw:2,dots:1}])}
-  if(v==='profile'){chips('ind',IND,'ind');chips('size',SIZE,'size');chips('foot',FOOT,'foot');$('#org').value=S.p.org||'';$('#pNext').disabled=!(S.p.ind&&S.p.size&&S.p.foot)}
+  if(v==='intro'){$('#resume').hidden=!(answered()&&!S.demo);introConst()}
+  if(v==='profile'){chips('ind',IND,'ind');chips('size',SIZE,'size');chips('foot',FOOT,'foot');chips('reg',REG,'reg');scopeChips();$('#org').value=S.p.org||'';modeState()}
   if(v==='quiz')renderQuiz();
   if(v==='report')renderReport();
 }
+function scopeChips(){const sc=scopeOf(S.p);$('#scope').innerHTML=SCOPE.map(([k,l])=>`<label class="cb"><input type="checkbox" name="scope" value="${k}" ${sc[k]?'checked':''}>${esc(l)}</label>`).join('')}
+function modeState(){const ok=!!(S.p.ind&&S.p.size&&S.p.foot&&S.p.reg);$('#pNext').disabled=!ok;$('#pQuick').disabled=!ok;
+  const nf=Q.filter(q=>visIn(q,{...S.p,mode:'full'})).length,nq=Q.filter(q=>visIn(q,{...S.p,mode:'quick'})).length;
+  $('#mF').textContent=ok?`${nf} questions · about ${Math.max(6,Math.round(nf*.4))} minutes`:'Every control in scope';$('#mQ').textContent=ok?`${nq} critical controls · about ${Math.max(3,Math.round(nq*.33))} minutes`:'Critical controls only'}
 function chips(id,list,key){$('#'+id).innerHTML=list.map(x=>`<label><input type="radio" name="${key}" value="${x[0]}" ${S.p[key]===x[0]?'checked':''}>${esc(x[1])}</label>`).join('')}
-function renderQuiz(){
-  const d=D[S.step],qs=Q.filter(q=>q.d===d.id);
-  const hint=(d.id==='agt'||d.id==='iam')&&S.p.foot==='use'?'<p class="mute small">If you have no agents or AI integrations, mark these questions “Not applicable”.</p>':'';
-  $('#qBody').innerHTML=`<div class="steps" aria-hidden="true">${D.map((x,i)=>`<i class="${i<S.step?'d':i===S.step?'c':''}"></i>`).join('')}</div><p class="lbl">Domain ${S.step+1} of ${D.length}</p>
-  <div class="dh"><div class="dnum">${String(S.step+1).padStart(2,'0')}</div><h2 style="margin:0">${esc(d.n)}</h2><p class="mute" style="margin:4px 0 0">${esc(d.why)}</p></div>${hint}<p class="kbd noprint">Keyboard: <kbd>0</kbd>–<kbd>4</kbd> answer, <kbd>D</kbd> don’t know, <kbd>N</kbd> not applicable, <kbd>Enter</kbd> next</p>
-  ${qs.map(q=>{const a=S.a[q.id];return `<article class="q"><p class="qn">Question ${q.i} of ${Q.length}${q.w>1?' · <b>Critical control</b>':''}</p><h3>${esc(q.t)}</h3><p class="qh">${esc(q.h)}</p><p class="ctl">${q.c} · NIST AI RMF ${NIST[q.f]}</p>
-   <div class="sc" role="group" aria-label="Implementation level">${SCALE.map(([v,l,s])=>`<button data-q="${q.id}" data-v="${v}" aria-pressed="${a===v}"><b>${v}</b><span>${l}</span><small>${s}</small></button>`).join('')}</div>
-   <div class="alt"><button data-q="${q.id}" data-v="dk" aria-pressed="${a==='dk'}">Don’t know</button><button data-q="${q.id}" data-v="na" aria-pressed="${a==='na'}">Not applicable</button></div></article>`}).join('')}
-  <div class="nav"><button id="qBack">← Back</button><button class="btn" id="qNext" ${qs.every(q=>S.a[q.id]!=null)?'':'disabled'}>${S.step===D.length-1?'See my report →':'Next domain →'}</button></div>`;
+let ADV=0,LASTQ=null,REVEAL=false,DRAG=null,SUPPRESS=false;
+function readout(q,a){
+  if(a==null)return`<b>Where are you today?</b><p>Choose the level that best describes your organization. ${esc(q.h.replace(/^Implemented: /,'“Implemented” looks like: '))}</p>`;
+  if(a==='dk')return`<b>Don’t know</b><p>Scored as 0 and flagged as a blind spot. Finding out is usually the cheapest next step.</p>`;
+  if(a==='na')return`<b>Not applicable</b><p>Excluded from your score and from the peer comparison.</p>`;
+  const v=+a;return`<b>${v} · ${SCALE[v][1]}</b><p>${SCALE[v][2]}.${v===3?' '+esc(q.h.replace(/^Implemented: /,'Looks like: ')):''}${v===4?' On top of “Implemented”, with evidence of testing in the last 12 months.':''}</p>`}
+function qCard(q){
+  const a=S.a[q.id],v=a!=null&&a!=='dk'&&a!=='na'?+a:null;
+  const hint=(q.d==='agt'||q.d==='iam')&&S.p.foot==='use'?'<p class="mute small" style="margin:12px 0 0">No agents or AI integrations? Choose “Not applicable”.</p>':'';
+  return`<div class="qtag">${q.w>1?'<span class="pill qw">Critical control</span>':''}<span class="pill">NIST AI RMF · ${NIST[q.f]}</span>${q.cond?'<span class="pill">For AI builders and agent operators</span>':''}</div>
+  <h2 class="qt" id="qt">${esc(q.t)}</h2>${hint}
+  <div class="dial${v==null?'':' on'}" id="dial" data-q="${q.id}" style="--pos:${10+20*(v??0)}%;--tc:${mix((v??0)/4)}"><div class="dtrack" aria-hidden="true"><i class="dfill" style="width:${v==null?0:v*25}%"></i></div><div class="thumb" aria-hidden="true">${v??''}</div>
+  <div class="stops" role="radiogroup" aria-labelledby="qt">${SCALE.map(([x,l])=>`<button class="stop" role="radio" aria-checked="${a===x}" tabindex="${a===x||(v==null&&x==='0')?0:-1}" data-q="${q.id}" data-v="${x}" style="--sc:${mix(+x/4)}"><span class="k">${x}</span><span class="t">${l}</span></button>`).join('')}</div></div>
+  <div class="dread" id="dread" aria-live="polite" style="--rsc:${v==null?'var(--rule)':mix(v/4)}">${readout(q,a)}</div>
+  <div class="alt"><button data-q="${q.id}" data-v="dk" aria-pressed="${a==='dk'}">Don’t know</button><button data-q="${q.id}" data-v="na" aria-pressed="${a==='na'}">Not applicable</button></div>
+  <p class="ctl">${q.c}</p>`}
+function insLines(did){
+  const out=[],qs=VQ().filter(q=>q.d===did);
+  const st=qs.filter(q=>/^[34]$/.test(S.a[q.id]||'')&&QB[q.id][0]<=.4).sort((x,y)=>QB[x.id][0]-QB[y.id][0])[0];
+  if(st)out.push(['var(--s-ahead)',`${st.sh}: only ${Math.round(QB[st.id][0]*100)}% of organizations have this in place. You do.`]);
+  const dk=qs.find(q=>S.a[q.id]==='dk');
+  const gp=qs.filter(q=>/^[01]$/.test(S.a[q.id]||'')).sort((x,y)=>QB[y.id][0]-QB[x.id][0])[0];
+  if(dk)out.push(['var(--s-crit)',`${dk.sh}: you answered “Don’t know”. ${Math.round(QB[dk.id][0]*100)}% of organizations have it; finding out is the cheapest next step.`]);
+  else if(gp)out.push(['var(--s-behind)',`${gp.sh}: ${Math.round(QB[gp.id][0]*100)}% of organizations already have this in place. You are at “${SCALE[+S.a[gp.id]][1]}”.`]);
+  return out}
+function insCard(did){
+  const r=calc(),d=r.dom.find(x=>x.id===did),di=D.findIndex(x=>x.id===did),[c,l]=STS(d),ls=insLines(did);
+  if(!ls.length&&d.v!=null)ls.push(['var(--s-par)',`You sit in the ${ordinal(d.pr)} percentile of similar organizations for this domain.`]);
+  return`<div class="ins"><p class="lbl">Domain ${di+1} of ${D.length} complete</p><h2>${esc(d.n)}</h2>
+  <div class="insg"><div class="big2">${d.v??'—'}</div><div class="vs"><b>${d.v==null?'Not scored':ordinal(d.pr)+' percentile'}</b>Peer median ${d.bm} · middle half ${d.p25}–${d.ld}</div><span class="st ${c}">${l}</span></div>
+  <ul class="insl">${ls.map(([col,t])=>`<li style="--c:${col}">${esc(t)}</li>`).join('')}</ul></div>`}
+function renderQuiz(dir){
+  const qs=VQ(),n=qs.length;S.step=clamp(S.step||0,0,n-1);
+  const q=qs[S.step],d=D.find(x=>x.id===q.d),di=D.indexOf(d),dq=qs.filter(x=>x.d===q.d),ins=S.ins&&S.ins===q.d;
+  if(S.ins&&!ins)S.ins=null;
+  const jn=nextIdx(),last=jn>=n,nl=ins?(last?'See my report →':`<span class="nl-l">Next: ${esc(D.find(x=>x.id===qs[jn].d).n)} →</span><span class="nl-s">Continue →</span>`):'Next →';
+  $('#qBody').innerHTML=`<div class="qz"><div class="qm">
+    <div class="qtop"><span>${ins?'Domain complete':`<b>${esc(d.n)}</b> · ${dq.indexOf(q)+1} of ${dq.length}`}</span><span>Question ${S.step+1} of ${n}</span></div>
+    <div class="steps" aria-hidden="true">${D.map((x,i)=>`<i class="${i<di||(ins&&i===di)?'d':i===di?'c':''}"></i>`).join('')}</div>
+    <div class="qcard${dir?' anim':''}${dir<0?' back':''}" id="qCard">${ins?insCard(q.d):qCard(q)}</div>
+    <div class="qnav"><button id="qBack">← Back</button><span class="kbd noprint">${ins?'<kbd>Enter</kbd> continue':'<kbd>0</kbd>–<kbd>4</kbd> answer · <kbd>D</kbd> don’t know · <kbd>N</kbd> n/a · <kbd>Enter</kbd> next'}</span><button class="btn" id="qNext" ${ins||S.a[q.id]!=null?'':'disabled'}>${nl}</button></div>
+  </div><aside class="qa" aria-hidden="true"><div class="cst" id="cst"><svg></svg></div><div class="cstl"><span>Your posture, forming in real time</span><span><b id="cstn">${answered()}</b> of ${n}</span></div></aside></div>`;
+  constellation($('#cst'));
+}
+function focusCard(){const f=$('#qCard .stop[aria-checked=true]')||$('#qCard .stop')||$('#qNext');if(f)f.focus({preventScroll:true})}
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function goQ(dir){save();const old=$('#qCard'),qm=old&&old.parentElement;let gh=null;
+  if(old&&!RM()){const top=old.offsetTop;gh=[old.innerHTML.replace(/\sid="[^"]*"/g,'').replace(/data-(q|v|wi|wp)=/g,'data-x$1='),top]}
+  renderQuiz(dir);head();window.scrollTo(0,0);
+  if(gh){const m=$('#qBody .qm'),g=document.createElement('div');g.className='qcard ghost'+(dir<0?' b':'');g.setAttribute('aria-hidden','true');g.style.top=gh[1]+'px';g.innerHTML=gh[0];m.appendChild(g);setTimeout(()=>g.remove(),360)}
+  focusCard()}
+function setThumb(v,px){const d=$('#dial');if(!d)return;if(v==null&&px==null){d.classList.remove('on');return}
+  d.classList.add('on');if(px!=null)d.style.setProperty('--pos',px+'px');else d.style.setProperty('--pos',(10+20*v)+'%');
+  if(v!=null){d.style.setProperty('--tc',mix(v/4));d.querySelector('.thumb').textContent=v}}
+function nextIdx(){const qs=VQ();let j=S.step+1;if(S.fill)while(j<qs.length&&S.a[qs[j].id]!=null)j++;return j}
+function next(){ADV++;const qs=VQ(),q=qs[S.step],j=nextIdx();
+  if(S.ins){S.ins=null;if(j>=qs.length){S.fill=false;REVEAL=true;show('report');return}S.step=j;return goQ(1)}
+  if(S.a[q.id]==null)return;
+  if(j>=qs.length||qs[j].d!==q.d){S.ins=q.d;return goQ(1)}
+  S.step=j;goQ(1)}
+function back(){ADV++;if(S.ins){S.ins=null;return goQ(-1)}if(S.step>0){S.step--;return goQ(-1)}show('profile')}
+function commit(qid,v){
+  const q=VQ().find(x=>x.id===qid);if(!q)return;S.a[qid]=v;save();LASTQ=qid;
+  const nv=/^[0-4]$/.test(v)?+v:null;
+  document.querySelectorAll('#qCard .stop').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-checked',on);b.tabIndex=on||(nv==null&&b.dataset.v==='0')?0:-1;b.classList.remove('pv')});
+  document.querySelectorAll('#qCard .alt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  const f=$('#qCard .dfill');if(f)f.style.width=(nv==null?0:nv*25)+'%';setThumb(nv);try{if(nv!=null&&navigator.vibrate)navigator.vibrate(8)}catch(x){}
+  const r=$('#dread');if(r){r.innerHTML=readout(q,v);r.style.setProperty('--rsc',nv==null?'var(--rule)':mix(nv/4))}
+  $('#qNext').disabled=false;head();const cn=$('#cstn');if(cn)cn.textContent=answered();
+  const sv=$('#cst svg');if(sv&&draws.get(sv))draws.get(sv)();
+  const t=++ADV;setTimeout(()=>{if(t===ADV&&S.view==='quiz'&&!S.ins)next()},560)}
+function preview(qid,v){const q=VQ().find(x=>x.id===qid),r=$('#dread');if(!q||!r)return;
+  document.querySelectorAll('#qCard .stop').forEach(b=>b.classList.toggle('pv',b.dataset.v===v));
+  r.innerHTML=readout(q,v??S.a[qid]);const nv=/^[0-4]$/.test(v??S.a[qid]??'')?+(v??S.a[qid]):null;r.style.setProperty('--rsc',nv==null?'var(--rule)':mix(nv/4))}
+const PREV=new WeakMap();
+function constRender(s,o){/* o: {qs,A,cur,pm,labels,center,px,curDom} */
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const sm=H<260,R=o.px==='ic'?Math.min(W/2-84,H/2-34):Math.min(W,H)/2-(sm?14:(o.labels?46:18)),r0=R*.2,cx=W/2,cy=H/2,px=o.px;
+  const P=(deg,rr)=>{const t=deg*Math.PI/180;return[cx+rr*Math.cos(t),cy+rr*Math.sin(t)]},rad=v=>r0+(R-r0)*v/4;
+  const tgt={};
+  D.forEach((d,i)=>{const a0=-90+i*36,dq=o.qs.filter(q=>q.d===d.id);dq.forEach((q,k)=>{const ang=a0+(dq.length===1?0:-11+22*k/(dq.length-1)),a=o.A[q.id];
+    const st=a==null?'u':a==='na'?'n':a==='dk'?'k':'v',v=st==='v'?+a:0,[x,y]=P(ang,st==='u'||st==='n'?R:rad(v));tgt[q.id]={ang,x,y,st,v}})});
+  const prev=PREV.get(s)||{},moved=Object.keys(tgt).some(id=>prev[id]&&(prev[id].x!==tgt[id].x||prev[id].y!==tgt[id].y));
+  const frame=k=>{const pos={};for(const id in tgt){const t=tgt[id],p0=prev[id]||t,e=1-Math.pow(1-k,3);pos[id]={...t,x:p0.x+(t.x-p0.x)*e,y:p0.y+(t.y-p0.y)*e}}
+    let g=`<defs><radialGradient id="${px}g" cx="${cx}" cy="${cy}" r="${R}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#33469C" stop-opacity=".10"/><stop offset=".65" stop-color="#5B6FD8" stop-opacity=".22"/><stop offset="1" stop-color="#E07A3F" stop-opacity=".34"/></radialGradient><filter id="${px}b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${sm?2.5:4}"/></filter></defs>`;
+    for(let j=1;j<=4;j++)g+=`<circle cx="${cx}" cy="${cy}" r="${rad(j)}" fill="none" stroke="var(--rule)" ${j<4?'stroke-dasharray="2 5"':''}/>`;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="var(--soft)" stroke="var(--rule)"/>`;
+    D.forEach((d,i)=>{const a0=-90+i*36,[ex,ey]=P(a0-18,R);g+=`<line x1="${cx+r0*Math.cos((a0-18)*Math.PI/180)}" y1="${cy+r0*Math.sin((a0-18)*Math.PI/180)}" x2="${ex}" y2="${ey}" stroke="var(--rule)"/>`;
+      if(o.labels&&!sm){const[lx,ly]=P(a0,R+18),c=Math.cos(a0*Math.PI/180),on=o.curDom===d.id;g+=`<text x="${lx}" y="${ly+4}" text-anchor="${c>.3?'start':c<-.3?'end':'middle'}" font-size="12" font-weight="${on?700:500}" fill="${on?'var(--ink)':'var(--mute)'}">${esc(d.s)}</text>`}});
+    if(o.pm)g+=`<polygon points="${D.map((d,i)=>P(-90+i*36,r0+(R-r0)*(o.pm[i]||0)/100).join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-opacity=".32" stroke-dasharray="4 4"/>`;
+    const pts=Object.values(pos).filter(p=>p.st==='v'||p.st==='k').sort((a,b)=>a.ang-b.ang);
+    if(pts.length>2){const pp=pts.map(p=>p.x+','+p.y).join(' ');g+=`<polygon points="${pp}" fill="none" stroke="var(--acc)" stroke-width="6" stroke-opacity=".35" filter="url(#${px}b)"/><polygon points="${pp}" fill="url(#${px}g)" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round"/>`}
+    for(const id in pos){const p=pos[id];
+      if(p.st==='u'||p.st==='n'){g+=`<circle cx="${p.x}" cy="${p.y}" r="${sm?2:2.5}" fill="var(--mute)" opacity="${p.st==='n'?.25:.45}"/>`;continue}
+      const col=p.st==='k'?'var(--s-crit)':mix(p.v/4);
+      g+=`<circle cx="${p.x}" cy="${p.y}" r="${sm?7:10}" fill="${col}" opacity=".35" filter="url(#${px}b)"/><circle class="${id===LASTQ&&o.cur?'nw':''}" cx="${p.x}" cy="${p.y}" r="${sm?4:5.5}" fill="${p.st==='k'?'var(--bg)':col}" stroke="${p.st==='k'?col:'var(--bg)'}" stroke-width="${p.st==='k'?2:1.5}"/>`}
+    if(o.cur){const p=pos[o.cur];if(p)g+=`<circle class="pl" cx="${p.x}" cy="${p.y}" r="${sm?6:9}" fill="none" stroke="var(--acc)" stroke-width="2"/>`}
+    if(o.center&&!sm)g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--mute)">${o.center}</text>`;
+    s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=cv(g,s)};
+  if(moved&&!RM()){const t0=performance.now(),run=t=>{const k=Math.min(1,(t-t0)/520);frame(k);if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}else frame(1);
+  PREV.set(s,tgt);
+}
+function constellation(el){
+  const s=el.querySelector('svg');
+  observe(s,()=>{const qs=VQ(),cur=qs[S.step];constRender(s,{qs,A:S.a,cur:S.ins?null:cur&&cur.id,curDom:cur&&cur.d,pm:peerMed(),labels:true,center:`${answered()}/${qs.length}`,px:'qc'})});
+  const qa=el.closest('.qa');if(qa&&!RM())qa.onpointermove=e=>{const r=qa.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;s.style.transform=`translate(${dx*-10}px,${dy*-10}px)`};
+}
+let INTRO_DONE=false;
+function introConst(){
+  const el=$('#introFig');if(!el)return;const s=el.querySelector('svg'),A={},ids=Q.map(q=>q.id);
+  const draw=()=>constRender(s,{qs:Q,A,labels:true,pm:D.map(d=>d.b),px:'ic'});
+  if(INTRO_DONE||RM()){Object.assign(A,DEMO.a);observe(s,draw);return}
+  observe(s,draw);let i=0;const tick=()=>{if(S.view!=='intro'){Object.assign(A,DEMO.a);INTRO_DONE=true;return}
+    const id=ids[i++];if(id){A[id]=DEMO.a[id]??'2';LASTQ=id;draw();setTimeout(tick,95)}else INTRO_DONE=true};setTimeout(tick,500);
 }
 
 /* ---------- scoring ---------- */
-function calc(){
-  const ind=IND.find(x=>x[0]===S.p.ind)||IND[IND.length-1],sz=SIZE.find(x=>x[0]===S.p.size)||SIZE[1],ft=FOOT.find(x=>x[0]===S.p.foot)||[0,'',40];
-  const sc=q=>{const a=S.a[q.id];return a==null||a==='na'?null:a==='dk'?0:+a};
+function calc(A=S.a){
+  const ind=IND.find(x=>x[0]===S.p.ind)||IND[IND.length-1],sz=SIZE.find(x=>x[0]===S.p.size)||SIZE[1],ft=FOOT.find(x=>x[0]===S.p.foot)||[0,'',40],rg=REG.find(x=>x[0]===S.p.reg)||REG[4];
+  const sc=q=>{const a=A[q.id];return a==null||a==='na'?null:a==='dk'?0:+a};
   const agg=qs=>{let n=0,m=0;qs.forEach(q=>{const s=sc(q);if(s==null)return;n+=s*q.w;m+=4*q.w});return m?Math.round(n/m*100):null};
-  const dom=D.map(d=>{const bm=median(d.id,d.b,ind,sz);return{...d,v:agg(Q.filter(q=>q.d===d.id)),bm,ld:tq(bm),ev:ind[4][d.id]!=null}});
-  const val=dom.filter(d=>d.v!=null);
-  const base=val.length?val:dom,o=avg(val.map(d=>d.v)),bo=avg(base.map(d=>d.bm)),lo=avg(base.map(d=>d.ld));
-  const nq=Q.filter(q=>S.a[q.id]!=null).length,nna=Q.filter(q=>S.a[q.id]==='na').length;
-  const nist=Object.keys(NIST).map(f=>{const qs=Q.filter(q=>q.f===f),ds=[...new Set(qs.map(q=>q.d))];return{n:NIST[f],v:agg(qs),bm:avg(dom.filter(d=>ds.includes(d.id)).map(d=>d.bm))}});
-  const gaps=Q.map(q=>{const s=sc(q);return s==null?null:{...q,s,dk:S.a[q.id]==='dk',p:(4-s)*q.w}}).filter(g=>g&&g.s<=2).sort((x,y)=>y.p-x.p||x.hz-y.hz);
+  const ps=peerSims(ind,sz,rg);
+  const dom=D.map((d,i)=>{const arr=ps.mid.map(x=>x.d[i]).filter(x=>x!=null),v=agg(VQ().filter(q=>q.d===d.id));
+    if(!arr.length)return{...d,v:null,bm:null,p25:null,ld:null,p90:null,bl:null,bh:null,pr:null,ev:false,out:true};
+    return{...d,v,bm:pct(arr,.5),p25:pct(arr,.25),ld:pct(arr,.75),p90:pct(arr,.9),bl:pct(ps.lo.map(x=>x.d[i]),.5),bh:pct(ps.hi.map(x=>x.d[i]),.5),pr:v==null?null:rankOf(arr,v),ev:ind[4][d.id]!=null}});
+  const val=dom.filter(d=>d.v!=null),vi=dom.map((d,i)=>d.v!=null?i:-1).filter(i=>i>=0),use=vi.length?vi:dom.map((d,i)=>i);
+  const ov=sim=>sim.map(x=>Math.round(use.reduce((t,i)=>t+x.d[i],0)/use.length));
+  const oarr=ov(ps.mid),o=avg(val.map(d=>d.v)),bo=pct(oarr,.5),lo=pct(oarr,.75),opr=rankOf(oarr,o),bol=pct(ov(ps.lo),.5),boh=pct(ov(ps.hi),.5);
+  const nq=VQ().filter(q=>A[q.id]!=null).length,nna=VQ().filter(q=>A[q.id]==='na').length;
+  const nist=FN.map((f,j)=>({n:NIST[f],v:agg(VQ().filter(q=>q.f===f)),bm:pct(ps.mid.map(x=>x.f[j]).filter(x=>x!=null),.5)}));
+  const gaps=VQ().map(q=>{const s=sc(q);return s==null?null:{...q,s,dk:A[q.id]==='dk',p:(4-s)*q.w}}).filter(g=>g&&g.s<=2).sort((x,y)=>y.p-x.p||x.hz-y.hz);
   const sorted=[...val].sort((a,b)=>(b.v-b.bm)-(a.v-a.bm));
-  return{dom,o,bo,lo,nist,gaps,crit:gaps.filter(g=>g.w>1&&g.s<=1).length,dk:Q.filter(q=>S.a[q.id]==='dk'),lvl:LV[Math.min(4,Math.floor(o/20))],
-    best:sorted[0],worst:sorted[sorted.length-1],above:val.filter(d=>d.v>=d.bm).length,nval:val.length,ex:clamp(ft[2]+ind[6]+sz[5],5,95),conf:[ind[5],sz[4]].includes('Low')?'Low':[ind[5],sz[4]].includes('Medium')?'Medium':'High',demo:S.demo,ind,sz,ft,nq,nna,scored:nq-nna};
+  const lv=[ind[5],sz[4],rg[4]],conf=lv.includes('Low')?'Low':lv.includes('Medium')?'Medium':'High';
+  return{dom,o,bo,lo,bol,boh,opr,nist,gaps,crit:gaps.filter(g=>g.w>1&&g.s<=1).length,dk:VQ().filter(q=>A[q.id]==='dk'),lvl:LV[Math.min(4,Math.floor(o/20))],
+    best:sorted[0],worst:sorted[sorted.length-1],above:val.filter(d=>d.v>=d.bm).length,nval:val.length,ex:clamp(ft[2]+ind[6]+sz[5],5,95),conf,demo:S.demo,ind,sz,ft,rg,nq,nna,scored:nq-nna};
 }
+function ctx(){const ind=IND.find(x=>x[0]===S.p.ind)||IND[IND.length-1],sz=SIZE.find(x=>x[0]===S.p.size)||SIZE[1],ft=FOOT.find(x=>x[0]===S.p.foot)||[0,'',40],rg=REG.find(x=>x[0]===S.p.reg)||REG[4];return{ind,sz,ft,rg,ps:peerSims(ind,sz,rg)}}
+const aggA=(qs,A)=>{let n=0,m=0;qs.forEach(q=>{const a=A[q.id];if(a==null||a==='na')return;const v=a==='dk'?0:+a;n+=v*q.w;m+=4*q.w});return m?Math.round(n/m*100):null};
+function proj(A){const c=ctx(),dv=D.map(d=>aggA(VQ().filter(q=>q.d===d.id),A)),vi=dv.map((v,i)=>v!=null?i:-1).filter(i=>i>=0);
+  if(!vi.length)return{o:0,opr:0,lvl:LV[0],q:'early'};const o=avg(vi.map(i=>dv[i])),oarr=c.ps.mid.map(x=>Math.round(vi.reduce((t,i)=>t+x.d[i],0)/vi.length));
+  return{o,opr:rankOf(oarr,o),lvl:LV[Math.min(4,Math.floor(o/20))],q:quad(clamp(c.ft[2]+c.ind[6]+c.sz[5],5,95),o)}}
+const PM=new Map();function peerMed(){const c=ctx();if(!PM.has(c.ps.key))PM.set(c.ps.key,D.map((d,i)=>{const a=c.ps.mid.map(x=>x.d[i]).filter(x=>x!=null);return a.length?pct(a,.5):0}));return PM.get(c.ps.key)}
 const sign=n=>(n>0?'+':n<0?'−':'±')+Math.abs(n);
 const row=(name,v,b)=>`<div class="row"><div>${esc(name)}</div><div class="tr" role="img" aria-label="${esc(name)}: ${v??'n/a'} versus median ${b}"><i style="width:${v??0}%"></i><b style="left:${b}%"></b></div><div class="rv">${v??'—'}<small>${v==null?'n/a':sign(v-b)}</small></div></div>`;
 function findings(r){
@@ -541,24 +908,36 @@ function findings(r){
   if(r.dk.length)f.push(`${r.dk.length} answer${r.dk.length>1?'s were':' was'} “Don’t know”. These blind spots are findings in their own right and are usually the cheapest to resolve.`);
   return f;
 }
-const STS=d=>d.v==null?['na','Not applicable']:d.v<25?['crit','Critical']:d.v-d.bm<-5?['behind','Behind peers']:d.v-d.bm>5?['ahead','Ahead of peers']:['par','On par'];
+const STS=d=>d.out?['na','Not in scope']:d.v==null?['na','Not applicable']:d.v<25?['crit','Critical']:d.v<d.p25?['behind','Behind peers']:d.v>d.ld?['ahead','Ahead of peers']:['par','On par'];
 const SC={ahead:'var(--s-ahead)',par:'var(--s-par)',behind:'var(--s-behind)',crit:'var(--s-crit)',na:'var(--track)'};
+const ZT={exp:'Your organization runs AI at scale, but the controls around it are still forming. In this zone, incidents usually start with an agent or integration that has more access than anyone reviewed.',scale:'AI use is high and your controls keep pace. The work now is continuous assurance and keeping up with new agent capabilities.',ahead:'Your controls are ready before AI scales. Use the lead to help the business adopt AI faster, safely.',early:'AI use and controls are both early. This is the cheapest moment to set policy, inventory and identity foundations.'};
+const RISK={gov:'AI is adopted without clear ownership, so risk decisions are made by default rather than by design.',vis:'Unapproved AI tools and data flows go unseen, so exposure cannot be measured or contained.',iam:'Agents act with broad, shared or standing access that nobody reviews.',dat:'Sensitive data can reach AI providers, or be surfaced to people who should not see it.',io:'Hidden instructions in documents, email or memory can steer AI systems into unintended actions.',agt:'An agent can be steered into actions nobody approved, with no reliable way to stop it.',sup:'Changes at AI vendors and in model components can alter behaviour or introduce risk unnoticed.',dev:'AI systems reach production without AI-specific threat modelling or adversarial testing.',mon:'An AI-driven incident could go undetected, and the response would be improvised.',hum:'People share data with AI or rely on its output without the guidance to do it safely.'};
 const verdict=r=>({exp:'Your AI exposure is outrunning your controls.',scale:'You are scaling AI with controls to match.',ahead:'Your controls are ahead of your AI exposure.',early:'You are early on both AI adoption and AI security.'})[quad(r.ex,r.o)];
 function subline(r){const d=r.o-r.bo,rel=Math.abs(d)<=2?`on par with similar organizations (${r.bo})`:d>0?`${d} points ahead of similar organizations (${r.bo})`:`${-d} points behind similar organizations (${r.bo})`;
-  return `You score ${r.o} out of 100, level ${r.lvl[0]} of 5 (${r.lvl[1]}), ${rel}.`+(r.worst&&r.best&&r.worst!==r.best?` Biggest gap: ${r.worst.n}. Strongest: ${r.best.n}.`:'')}
+  return `You score ${r.o} out of 100, level ${r.lvl[0]} of 5 (${r.lvl[1]}), ${rel}: the ${ordinal(r.opr)} percentile of your peer group.`+(r.worst&&r.best&&r.worst!==r.best?` Biggest gap: ${r.worst.n}. Strongest: ${r.best.n}.`:'')}
+function wiRender(){
+  const w=$('#wir');if(!w)return;const sel=[...document.querySelectorAll('[data-wi]:checked')].map(x=>x.dataset.wi),A2={...S.a};sel.forEach(id=>A2[id]='3');
+  const p0=proj(S.a),p1=proj(A2),up=(a,b)=>b>a?' class="up"':'';
+  w.innerHTML=`<p class="kick">Projected position</p><div class="proj">
+   <div class="pj"><div class="k">Maturity score</div><div class="v"><s>${p0.o}</s><span class="ar">→</span><span${up(p0.o,p1.o)} id="wiO">${p1.o}</span></div><div class="pjbar"><i style="width:${p1.o}%"></i><b style="left:${p0.o}%"></b></div></div>
+   <div class="pj"><div class="k">Percentile among peers</div><div class="v"><s>${ordinal(p0.opr)}</s><span class="ar">→</span><span${up(p0.opr,p1.opr)}>${ordinal(p1.opr)}</span></div></div>
+   <div class="pj"><div class="k">Position</div><div class="v sm"><s>${QZ[p0.q][0]}</s><span class="ar">→</span><span${p1.q!==p0.q?' class="up"':''}>${QZ[p1.q][0]}</span></div></div>
+   <div class="pj"><div class="k">Maturity level</div><div class="v sm"><s>${p0.lvl[0]} · ${p0.lvl[1]}</s><span class="ar">→</span><span${up(+p0.lvl[0],+p1.lvl[0])}>${p1.lvl[0]} · ${p1.lvl[1]}</span></div></div></div>
+   <p class="small" style="color:var(--mute);margin:20px 0 0">${sel.length?`${sel.length} action${sel.length>1?'s':''} selected.`:'Select actions to project your position.'} Peers: benchmark ${BV}.</p>`}
 function renderReport(){
   const r=calc();
   const date=new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
   const top=r.gaps.slice(0,6),road=[1,2,3].map(h=>({h,items:r.gaps.filter(g=>g.hz===h).slice(0,5)}));
   const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
-  const src=`Source: AI Security Maturity Assessment. Peer group: ${esc(r.ind[1]||'—')}, ${esc(r.sz[1]||'—')}. Benchmark is an indicative estimate (see Methodology).`;
-  if(r.scored<6||r.nval<3){$('#rBody').innerHTML=`<div class="band"><div class="col"><p class="lbl">Not enough data</p><h1 style="font-size:clamp(28px,4vw,40px)">There are not enough scored answers to produce a reliable report.</h1><p class="lead">${r.scored} of ${Q.length} questions were scored and ${r.nna} were marked “Not applicable”. A report needs at least six scored questions across three domains.</p><div class="btns" style="margin-top:24px"><button class="btn" id="edit">Review answers</button><button id="reset">Start again</button></div></div></div>`;return}
+  const src=`Source: AI Security Maturity Assessment, benchmark ${BV}. Peer group: ${esc(r.ind[1]||'—')}, ${esc(r.sz[1]||'—')}, ${esc(r.rg[1])}. Modelled from published surveys; peer median ${r.bo} (likely range ${Math.min(r.bol,r.boh)}–${Math.max(r.bol,r.boh)}). See Methodology.`;
+  if(r.scored<6||r.nval<3){$('#rBody').innerHTML=`<div class="band"><div class="col"><p class="lbl">Not enough data</p><h1 style="font-size:clamp(28px,4vw,40px)">There are not enough scored answers to produce a reliable report.</h1><p class="lead">${r.scored} of ${VQ().length} questions were scored and ${r.nna} were marked “Not applicable”. A report needs at least six scored questions across three domains.</p><div class="btns" style="margin-top:24px"><button class="btn" id="edit">Review answers</button><button id="reset">Start again</button></div></div></div>`;return}
   const k=quad(r.ex,r.o),z=QZ[k],top3=r.gaps.slice(0,3),rest=r.gaps.slice(3);
   const sorted=[...r.dom].sort((x,y)=>(x.v==null)-(y.v==null)||(x.v-x.bm)-(y.v-y.bm));
-  const zt={exp:'Your organization runs AI at scale, but the controls around it are still forming. In this zone, incidents usually start with an agent or integration that has more access than anyone reviewed.',scale:'AI use is high and your controls keep pace. The work now is continuous assurance and keeping up with new agent capabilities.',ahead:'Your controls are ready before AI scales. Use the lead to help the business adopt AI faster, safely.',early:'AI use and controls are both early. This is the cheapest moment to set policy, inventory and identity foundations.'}[k];
+  const zt=ZT[k],_zt0={exp:'Your organization runs AI at scale, but the controls around it are still forming. In this zone, incidents usually start with an agent or integration that has more access than anyone reviewed.',scale:'AI use is high and your controls keep pace. The work now is continuous assurance and keeping up with new agent capabilities.',ahead:'Your controls are ready before AI scales. Use the lead to help the business adopt AI faster, safely.',early:'AI use and controls are both early. This is the cheapest moment to set policy, inventory and identity foundations.'}[k];
   $('#rBody').innerHTML=`
   <div class="band hx"><div class="wrap">
     ${r.demo?'<div class="demo-bar noprint"><p><b>This is a sample report</b> built from fictitious answers for an invented organization.</p><div class="btns"><button class="btn" data-act="start">Start your assessment</button><button data-go="intro">Back to home</button></div></div>':''}
+    ${S.p.mode==='quick'&&!r.demo?`<div class="qbar noprint"><p><b>Quick scan.</b> ${VQ().length} critical controls assessed. Complete the full assessment for a domain-by-domain picture; your answers carry over.</p><button class="btn" id="goFull">Complete the full assessment →</button></div>`:''}
     <div class="hxr">
       ${gauge(r)}
       <div>
@@ -568,10 +947,11 @@ function renderReport(){
         <div class="tiles">
           <div><b>${sign(r.o-r.bo)}</b><span>vs peer median (${r.bo})</span></div>
           <div><b>${r.crit}</b><span>critical control gaps</span></div>
-          <div><b>${r.above}/${r.nval}</b><span>domains at or above peers</span></div>
+          <div><b>${ordinal(r.opr)}</b><span>percentile among peers</span></div>
           <div><b>${r.dk.length}</b><span>blind spots (“Don’t know”)</span></div>
         </div>
-        <div class="chipsrow meta"><span class="mchip"><b>Industry</b> ${esc(r.ind[1]||'—')}</span><span class="mchip"><b>Size</b> ${esc(r.sz[1]||'—')}</span><span class="mchip"><b>AI footprint</b> ${esc(r.ft[1]||'—')}</span><span class="mchip"><b>Benchmark confidence</b> <a href="#method">${r.conf}</a></span></div>
+        <div class="btns noprint" style="margin-top:20px"><button class="btn" data-act="present">Present to the board</button><button data-act="snap">Snapshot image</button></div>
+        <div class="chipsrow meta"><span class="mchip"><b>Industry</b> ${esc(r.ind[1]||'—')}</span><span class="mchip"><b>Size</b> ${esc(r.sz[1]||'—')}</span><span class="mchip"><b>AI footprint</b> ${esc(r.ft[1]||'—')}</span><span class="mchip"><b>Region</b> ${esc(r.rg[1])}</span><span class="mchip"><b>Benchmark confidence</b> <a href="#method">${r.conf}</a></span></div>
       </div>
     </div>
   </div></div>
@@ -584,20 +964,24 @@ function renderReport(){
     <p class="srcl">${src}</p>
   </div></div>
   <div class="band soft"><div class="wrap">
-    <div class="sh"><h2>Domain scorecard</h2><p>Sorted from the largest gap to peers. Solid tick: peer median. Dotted tick: top quartile.</p></div>
-    <div class="legend2"><span class="st crit">Critical (below 25)</span><span class="st behind">Behind peers</span><span class="st par">On par</span><span class="st ahead">Ahead of peers</span></div>
-    <div class="sc2">${sorted.map(d=>{const[c,l]=STS(d),i=r.dom.indexOf(d);return `<div class="dr" data-dom="${d.id}" data-i="${i}" data-v="${d.v??''}"><div class="nm">${esc(d.n)}<br><span class="st ${c}">${l}</span></div><div class="bwrap"><div class="bar" style="--c:${SC[c]}" role="img" aria-label="${esc(d.n)}: ${d.v??'not applicable'}; peers ${d.bm}; top quartile ${d.ld}"><i data-w="${d.v??0}"></i><span class="tq" style="left:${d.ld}%"></span><span class="pk" style="left:${d.bm}%"></span></div><div class="bl"><span>Peers ${d.bm} · top 25% ${d.ld}</span></div></div><div class="dv"><b>${d.v??'—'}</b><small>${d.v==null?'n/a':sign(d.v-d.bm)+' vs peers'}</small></div></div>`}).join('')}</div>
-    <p class="srcl">Coverage: ${r.scored} of ${Q.length} questions scored${r.nna?`, ${r.nna} not applicable`:''}. Critical controls weighted ×1.5; peers compared on the same ${r.nval} domains. ${src}</p>
+    <div class="sh"><h2>Domain scorecard</h2><p>Sorted from the largest gap to peers. Shaded band: where the middle half of similar organizations sit. Tick: peer median.</p></div>
+    <div class="legend2"><span class="st crit">Critical (below 25)</span><span class="st behind">Behind (bottom quarter)</span><span class="st par">On par (middle half)</span><span class="st ahead">Ahead (top quarter)</span></div>
+    <div class="sc2">${sorted.map(d=>{const[c,l]=STS(d),i=r.dom.indexOf(d);if(d.out)return `<div class="dr" data-dom="${d.id}" data-i="${i}" data-v=""><div class="nm">${esc(d.n)}<br><span class="st na">Not in scope</span></div><div class="bwrap"><div class="bl"><span>No questions apply to your organization’s AI footprint.</span></div></div><div class="dv"><b>—</b></div></div>`;return `<div class="dr" data-dom="${d.id}" data-i="${i}" data-v="${d.v??''}"><div class="nm">${esc(d.n)}<br><span class="st ${c}">${l}</span></div><div class="bwrap"><div class="bar" style="--c:${SC[c]}" role="img" aria-label="${esc(d.n)}: ${d.v??'not applicable'}; peer median ${d.bm}; middle half of peers ${d.p25} to ${d.ld}"><span class="rg" style="left:${d.p25}%;width:${Math.max(1,d.ld-d.p25)}%"></span><i data-w="${d.v??0}"></i><span class="pk" style="left:${d.bm}%"></span></div><div class="bl"><span>Peer median ${d.bm} · middle 50% ${d.p25}–${d.ld}</span></div></div><div class="dv"><b>${d.v??'—'}</b><small>${d.v==null?'n/a':ordinal(d.pr)+' percentile'}</small></div></div>`}).join('')}</div>
+    <p class="srcl">Coverage: ${r.scored} of ${VQ().length} questions scored${r.nna?`, ${r.nna} not applicable`:''}. Critical controls weighted ×1.5; peers compared on the same ${r.nval} domains. ${src}</p>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="sh"><h2>Action plan</h2><p>Start with the three moves that cut the most risk, then work through the plan by horizon.</p></div>
     ${r.dk.length?`<p class="pill" style="display:inline-block;margin-bottom:16px;white-space:normal">First, resolve ${r.dk.length} “Don’t know” answer${r.dk.length>1?'s':''}: ${r.dk.map(q=>esc(q.sh)).join(', ')}. Finding out is usually the cheapest step.</p>`:''}
     ${top3.length?`<div class="cards3">${top3.map((g,i)=>`<article class="ac"><div class="no">${i+1}</div><h3>${esc(g.r)}</h3><p class="why">${esc(D.find(d=>d.id===g.d).n)} · today: ${g.dk?'unknown':esc(SCALE[g.s][1].toLowerCase())+' ('+g.s+'/4)'}</p><div class="pills"><span class="pill"><b>Owner</b> ${esc(g.ow)}</span><span class="pill">${EF[g.ef]}</span><span class="pill">${g.w>1?'High impact':'Medium impact'}</span><span class="pill">${HZ[g.hz]}</span>${g.ef==='L'&&g.w>1?'<span class="pill qw">Quick win</span>':''}</div><p class="ctl">${g.c}</p></article>`).join('')}</div>`:'<p>No material gaps: every control is at “Implemented” or above. Focus on continuous assurance.</p>'}
+    ${r.gaps.length?`<div class="wi noprint" id="wi"><div class="wil"><h3>What if you closed these gaps?</h3><p class="mute small" style="margin:6px 0 14px">Select actions to see where they would take you. Each selected control is assumed to reach “Implemented”.</p>
+      <div class="btns wpre"><button data-wp="top3">Top 3</button><button data-wp="quick">Quick wins</button><button data-wp="d30">Next 30 days</button><button data-wp="clear">Clear</button></div>
+      <ul class="wl">${r.gaps.slice(0,10).map(g=>`<li><label><input type="checkbox" data-wi="${g.id}"><span>${esc(g.sh)}<small>${esc(g.ow)} · ${EF[g.ef]} · ${HZ[g.hz]}</small></span><span class="gain">+${proj({...S.a,[g.id]:'3'}).o-r.o}</span></label></li>`).join('')}</ul></div>
+      <div class="wir hx" id="wir" aria-live="polite"></div></div>`:''}
     ${rest.length?`<div class="tl">${[1,2,3].map(h=>{const it=rest.filter(g=>g.hz===h);return `<div><h3>${HZ[h]} <span>${it.length} item${it.length===1?'':'s'}</span></h3><p class="mute small" style="margin:4px 0 0">${h===1?'Quick wins: policy, visibility, baseline protection':h===2?'Core controls: identity, agents, monitoring':'Maturity: automation, red teaming, detection'}</p>${it.length?`<ul>${it.slice(0,6).map(g=>`<li>${esc(g.sh)}<small>${esc(g.ow)} · ${EF[g.ef]}</small></li>`).join('')}${it.length>6?`<li class="mute">+ ${it.length-6} more, listed in Domain detail</li>`:''}</ul>`:'<p class="mute small" style="margin-top:12px">Nothing open in this horizon.</p>'}</div>`}).join('')}</div>`:''}
   </div></div>
   <div class="band soft"><div class="wrap">
     <div class="sh"><h2>Domain detail</h2><p>What is in place and what is missing, control by control.</p></div>
-    <div class="dgrid">${r.dom.map(d=>{const[c,l]=STS(d);return `<section class="dc"><header><div><h3>${esc(d.n)}</h3><span class="st ${c}" style="margin-top:8px">${l}</span></div><div class="sv">${d.v??'—'}</div></header><ul>${Q.filter(q=>q.d===d.id).map(q=>{const a=S.a[q.id],cl=a==null||a==='na'?'n':a==='dk'?'u':+a>=3?'g':'m',lb=a==null?'Not answered':a==='na'?'Not applicable':a==='dk'?'Unknown':a+' · '+SCALE[+a][1];return `<li class="${cl}"><span>${esc(q.sh)}</span><span>${lb}</span></li>`}).join('')}</ul></section>`}).join('')}</div>
+    <div class="dgrid">${r.dom.map(d=>{const[c,l]=STS(d);return `<section class="dc"><header><div><h3>${esc(d.n)}</h3><span class="st ${c}" style="margin-top:8px">${l}</span></div><div class="sv">${d.v??'—'}</div></header><ul>${d.out?'<li class="n"><span>Not in scope for your organization’s AI footprint</span><span></span></li>':''}${VQ().filter(q=>q.d===d.id).map(q=>{const a=S.a[q.id],cl=a==null||a==='na'?'n':a==='dk'?'u':+a>=3?'g':'m',lb=a==null?'Not answered':a==='na'?'Not applicable':a==='dk'?'Unknown':a+' · '+SCALE[+a][1];return `<li class="${cl}"><span>${esc(q.sh)}</span><span>${lb}</span></li>`}).join('')}</ul></section>`}).join('')}</div>
   </div></div>
   <div class="band"><div class="wrap grid2">
     <figure><figcaption>Domain profile <span>· you, peers and top quartile</span></figcaption>
@@ -614,6 +998,8 @@ function renderReport(){
     <h2>Save and share</h2>
     <div class="btns actions">
       <button class="btn" id="cpSum">Copy executive summary</button>
+      <button data-act="present">Board presentation</button>
+      <button data-act="snap">Snapshot image (PNG)</button>
       <button id="print">Print / save as PDF</button>
       <button id="cpJson">Copy results (JSON)</button>
       <button id="edit">Edit answers</button>
@@ -622,13 +1008,17 @@ function renderReport(){
     <p class="note" id="note" aria-live="polite">${inFrame?'Printing is unavailable in the online viewer. Open the downloaded HTML file to save as PDF.':''}</p>
     <details><summary>Load saved results (JSON)</summary><textarea id="imp" placeholder='{"p":{...},"a":{...}}'></textarea><button id="doImp" style="margin-top:8px">Load</button></details>
     <details id="method"><summary>Methodology and benchmark evidence</summary>
-      <p style="margin-top:12px">Each question is scored 0–4. A domain score is a weighted average (critical controls ×1.5) scaled to 0–100. “Don’t know” scores 0; “Not applicable” is excluded. The overall score is the mean of domain scores. Levels: 0–19 Basic, 20–39 Defined, 40–59 Managed, 60–79 Automated, 80+ Adaptive.</p>
-      <p><b>How the peer benchmark is built.</b> Each domain has a cross-industry base median anchored on 2025–2026 survey data (table below). It is adjusted for your peer group with industry and size factors from the Kiteworks 2026 Data Security and Compliance Risk report (n=459), which publishes an AI Governance Maturity Score (AIGMS, mean 34.7) and a Data Security Maturity Score (DSMS, mean 39.1) by industry and by size. Each domain blends the two scores according to how much it depends on AI-specific governance versus established data security. Where the Kiteworks 2026 Forecast reports a control-level gap for an industry, that evidence replaces the blend for the matching domain. Top quartile is estimated as 1.6 × median + 5. The figures are not drawn from this tool’s users.</p>
-      <p><b>Your peer group:</b> ${esc(r.ind[1])} · ${esc(r.sz[1])} · confidence ${r.conf}.<br><span class="mute small">${esc(r.ind[7])} ${esc(r.sz[6])}</span></p>
-      <table class="stack" style="margin:16px 0 24px"><thead><tr><th>Domain</th><th>Base</th><th>Peer median</th><th>Top quartile</th><th>Anchored on</th></tr></thead><tbody>
-        ${r.dom.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.b}</td><td><b>${d.bm}</b>${d.ev?' ◆':''}</td><td>${d.ld}</td><td class="small mute">${esc(BASIS[d.id])}</td></tr>`).join('')}
+      <p style="margin-top:12px">Each question is scored 0–4; “Optimized” requires evidence of testing in the last 12 months. Questions are tailored to the AI footprint you declare: agent, RAG, own-model and coding-assistant controls appear only when they apply, and a quick scan covers the 16 critical controls. Peers are always simulated on exactly the questions you answered. A domain score is a weighted average (critical controls ×1.5) scaled to 0–100. “Don’t know” scores 0; “Not applicable” is excluded. The overall score is the mean of domain scores. Levels: 0–19 Basic, 20–39 Defined, 40–59 Managed, 60–79 Automated, 80+ Adaptive.</p>
+      <p><b>How the peer benchmark is built (${BV}).</b> Each question carries a published adoption rate: the share of organizations that have that control in place, drawn from 2025–2026 surveys (table below). The rate is adjusted for your peer group using industry and size factors from the Kiteworks 2026 report (n=459), industry control-level evidence where it exists, and a regional factor. A simulation then generates ${SIMN.toLocaleString('en-US')} synthetic peer organizations. Each has an underlying maturity level shared across its controls (correlation 0.6), so mature organizations tend to be mature everywhere, as in real programs. They answer the same questions you did, and are scored the same way. Peer median, middle 50% and top quartile are read straight from that distribution, and your percentile is your position within it. The likely range for each median comes from re-running the simulation with every adoption rate at the low and high end of its sampling error.</p>
+      <p><b>Your peer group:</b> ${esc(r.ind[1])} · ${esc(r.sz[1])} · ${esc(r.rg[1])} · ${esc(r.ft[1])} · confidence ${r.conf}.<br><span class="mute small">${esc(r.ind[7])} ${esc(r.sz[6])} ${esc(r.rg[5])}</span></p>
+      <table class="stack" style="margin:16px 0 24px"><thead><tr><th>Domain</th><th>Peer median (likely range)</th><th>Middle 50%</th><th>Top 10%</th><th>Domain anchor</th></tr></thead><tbody>
+        ${r.dom.map(d=>d.out?`<tr><td>${esc(d.n)}</td><td>Not in scope</td><td></td><td></td><td class="small mute">${esc(BASIS[d.id])}</td></tr>`:`<tr><td>${esc(d.n)}</td><td><b>${d.bm}</b> (${Math.min(d.bl,d.bh)}–${Math.max(d.bl,d.bh)})${d.ev?' ◆':''}</td><td>${d.p25}–${d.ld}</td><td>${d.p90}</td><td class="small mute">${esc(BASIS[d.id])}</td></tr>`).join('')}
       </tbody></table>
-      <p class="small mute">◆ Industry control-level evidence applied. Confidence: High = published means with a large sample; Medium = values read from report charts or a sample share of 4–16%; Low = estimated from adjacent surveys. Control IDs refer to the internal AI Security Controls Framework (18 families) and are not clauses of any standard.</p>
+      <details><summary>Evidence by question (${VQ().length} questions)</summary>
+      <table class="stack qe" style="margin:12px 0 16px"><thead><tr><th>Control</th><th>In place</th><th>Confidence</th><th>Evidence</th></tr></thead><tbody>
+        ${VQ().map(q=>`<tr><td>${esc(q.sh)}</td><td>${Math.round(QB[q.id][0]*100)}%</td><td>${CONF[QB[q.id][1]]}</td><td class="small mute">${esc(QB[q.id][2])}</td></tr>`).join('')}
+      </tbody></table></details>
+      <p class="small mute">◆ Industry control-level evidence applied. Model assumptions: shared-maturity correlation 0.6; “Defined” sits 0.3 and “Ad hoc” 0.8 standard deviations below “Implemented”, and “Optimized” 0.9 above. These were calibrated so the cross-industry distribution matches two market anchors: an average AI-governance maturity of 35/100 (Kiteworks 2026) and most organizations sitting in the lowest readiness stages (Cisco 2025: 70%). Changing them shifts medians by a few points, not the ranking. Confidence: High = published means with a large sample; Medium = values read from report charts or a sample share of 4–16%; Low = estimated from adjacent surveys. Control IDs refer to the internal AI Security Controls Framework (18 families) and are not clauses of any standard.</p>
       <ul class="src">
         <li><a href="https://www.kiteworks.com/sites/default/files/resources/kiteworks-annual-report-2026.pdf" target="_blank" rel="noopener">Kiteworks, 2026 Data Security and Compliance Risk Report</a>: AIGMS and DSMS by industry and organization size (n=459).</li>
         <li><a href="https://www.kiteworks.com/sites/default/files/resources/kiteworks-report-data-security-compliance-risk-2026-forecast-report.pdf" target="_blank" rel="noopener">Kiteworks, 2026 Forecast Report</a>: control-level gaps by industry (n=225).</li>
@@ -639,16 +1029,84 @@ function renderReport(){
         <li><a href="https://venturebeat.com/ai/the-agent-security-gap-54-of-enterprises-have-already-had-an-ai-agent-incident-and-most-still-let-agents-share-credentials" target="_blank" rel="noopener">VentureBeat Pulse, agent security</a>: 32% give every agent its own scoped identity.</li>
         <li><a href="https://delinea.com/hubfs/Delinea/whitepapers/delinea-report-identity-security-report-2026.pdf" target="_blank" rel="noopener">Delinea, 2026 Identity Security Report</a>: under one in three validate NHI and agent inventory in real time.</li>
         <li><a href="https://www.bdo.com/getmedia/34eebcec-2d3f-46a4-b031-ae531e755571/ADV-FOR-GBL-BDO-AI-Risk-Survey-Retail-Infographic.pdf" target="_blank" rel="noopener">BDO, AI Risk Survey 2026: Retail</a>: retail has the highest share with no unsanctioned-AI policy.</li>
+        <li><a href="https://www.iansresearch.com/resources/all-blogs/post/security-blog/2026/08/25/ai-governance-is-advancing-while-the-attack-surface-expands" target="_blank" rel="noopener">IANS Research, 2026</a>: prompt logging 31%, prompt-injection defenses 19%, AI red teaming 16%, output guardrails 15%.</li>
+        <li><a href="https://www.blackduck.com/resources/analyst-reports/state-of-ai-powered-software-development.html" target="_blank" rel="noopener">Black Duck, State of AI-Powered Software Development 2026</a>: 30% fully govern AI coding assistants (n=831).</li>
+        <li><a href="https://drata.com/blog/ai-blind-spot-vendor-risk" target="_blank" rel="noopener">Drata, 2026</a>: 42% have a standard process for third-party AI risk.</li>
+        <li><a href="https://www.isaca.org/about-us/newsroom/press-releases/2026/only-8-percent-of-organizations-global-enterprises-conduct-regular-ai-specific-response-exercises" target="_blank" rel="noopener">ISACA, State of Cybersecurity 2026</a>: 8% run AI-specific response exercises regularly.</li>
+        <li><a href="https://www.sans.org/research/artificial-intelligence-report" target="_blank" rel="noopener">SANS, 2026 AI Survey</a>: formal AI risk programs, AI threat-detection shortcomings.</li>
+        <li><a href="https://www.qa.com/resources/blog/39-of-employees-receive-no-ai-cyber-training/" target="_blank" rel="noopener">QA, 2026</a>: 25% of employees received dedicated AI-risk training.</li>
+        <li><a href="https://www.sdcexec.com/software-technology/ai-ar/news/22974987/riskonnect-only-46-of-firms-train-staff-to-evaluate-ai-responsibly" target="_blank" rel="noopener">Riskonnect, 2026</a>: 46% train staff to evaluate AI output; 66% on oversight roles.</li>
+        <li><a href="https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-ai-research-the-most-ai-ready-companies-outpace-peers-in-the-race-to-value.html" target="_blank" rel="noopener">Cisco AI Readiness Index 2025</a>: 31% fully equipped to control and secure AI agents.</li>
+        <li><a href="https://blogs.cisco.com/gov/study-alarming-deficiencies-european-cybersecurity-2025" target="_blank" rel="noopener">Cisco Cybersecurity Readiness Index 2025, Europe</a>: 3% of European organizations at mature readiness.</li>
+        <li><a href="https://the-european.eu/story-53634/europe-emphasises-ai-governance-as-north-america-moves-faster-towards-autonomy-digitate-research-shows.html" target="_blank" rel="noopener">Digitate, 2026</a>: Europe emphasizes AI governance; North America moves faster to autonomy.</li>
         <li><a href="https://www.pagerduty.com/blog/ai/shadow-ai-workplace-survey-2026/" target="_blank" rel="noopener">PagerDuty, 2026 Shadow AI Survey</a>: smaller firms more likely to share customer data with public AI.</li>
       </ul>
     </details>
   </div></div>`;
   position($('#pFig'),r);
+  const rb=$('#rBody');rb.classList.toggle('reveal',REVEAL);
+  if(REVEAL&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const els=[$('#score'),...document.querySelectorAll('.tiles b')];
+    els.forEach((el,i)=>{const fin=el.textContent,m=fin.match(/\d+/);if(!m)return;const to=+m[0],t0=performance.now()+(i?1650+i*120:500),dur=i?900:1900;el.textContent=fin.replace(m[0],'0');
+      const tick=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=fin.replace(m[0],String(Math.round(to*e)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+    setTimeout(()=>rb.classList.remove('reveal'),3200)}
+  REVEAL=false;
+  wiRender();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.gauge .arc').forEach(x=>x.style.strokeDashoffset=x.dataset.to);document.querySelectorAll('.bar i').forEach(x=>x.style.width=x.dataset.w+'%')}));
   radar($('#rFig'),[{v:r.dom.map(d=>d.ld),st:'var(--mute)',dash:'2 3',sw:1},{v:r.dom.map(d=>d.bm),st:'var(--ink)',dash:'5 4'},{v:r.dom.map(d=>d.v),fill:'var(--acc)',fo:.16,st:'var(--acc)',sw:2,dots:1}]);
 }
+async function saveBlob(name,blob){
+  if(inFrame){if(!dlCap){toast('Downloads are not available in this viewer. Open the public link to save the image.');return}try{await dlCap.save({filename:name,data:blob});toast('Saved.')}catch(e){toast(e&&e.code==='declined'?'Download cancelled.':'Download is not available here.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Snapshot downloaded. It is marked confidential.')}
+let DECK_FROM=null,DI=0,DST=0;
+function deckHTML(r){
+  const date=new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'}),k=quad(r.ex,r.o),z=QZ[k],org=S.p.org?esc(S.p.org):'Our organization',top=r.gaps.slice(0,3);
+  const A2={...S.a};top.forEach(g=>A2[g.id]='3');const p0=proj(S.a),p1=proj(A2);
+  const sorted=r.dom.filter(d=>!d.out&&d.v!=null).sort((x,y)=>(x.v-x.bm)-(y.v-y.bm));
+  const big=r.gaps.slice(0,6).find(g=>g.ef==='H');const nl=Math.min(5,+r.lvl[0]+1);
+  const foot=n=>`<div class="sfoot"><span>Confidential · Self-assessment, not an audit · Benchmark ${BV}</span><span>${n} / 7</span></div>`;
+  const sl=[
+  `<p class="sk">Board briefing · ${date}</p><h2>AI security maturity: ${org}</h2><div class="sbody s2c"><div><div class="snum">${r.o}<small>/ 100</small></div><span class="spill">Level ${r.lvl[0]} · ${r.lvl[1]}</span></div><div><h3 style="font-size:calc(var(--u)*2.6);line-height:1.15">${esc(verdict(r))}</h3><p style="margin-top:calc(var(--u)*1.4)">${esc(subline(r))}</p></div></div>`,
+  `<p class="sk">Where we stand</p><h2>${z[0]}</h2><div class="sbody s2c"><div class="sfig" id="dFig"><svg></svg></div><div><p>${ZT[k]}</p><p style="margin-top:calc(var(--u)*1.6);color:var(--mute);font-size:calc(var(--u)*1.3)">Exposure ${r.ex}/100, from our AI footprint, industry and size. Peers: ${esc(r.ind[1])}, ${esc(r.sz[1])}, ${esc(r.rg[1])}.</p></div></div>`,
+  `<p class="sk">How we compare</p><h2>${ordinal(r.opr)} percentile among peers</h2><div class="sbody" style="grid-template-columns:1fr;align-content:start;gap:0">${sorted.map(d=>{const[c]=STS(d);return`<div class="srow"><span>${esc(d.n)}</span><span class="sbar"><i style="width:${d.v}%;background:${SC[c]}"></i><b style="left:${d.bm}%"></b></span><span class="sv">${d.v}</span></div>`}).join('')}<p style="margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*1.2);color:var(--mute)">Bar: our score. White tick: peer median. Overall ${r.o} vs peer median ${r.bo}.</p></div>`,
+  `<p class="sk">Top risks</p><h2>Where we are most exposed</h2><div class="sbody s3c">${top.map((g,i)=>`<div class="scard"><div class="no">${i+1}</div><h3>${esc(g.sh)}</h3><p>${esc(RISK[g.d])}</p><small style="margin-top:auto">Today: ${g.dk?'unknown':esc(SCALE[g.s][1].toLowerCase())} · Owner: ${esc(g.ow)}</small></div>`).join('')||'<p>No material gaps.</p>'}</div>`,
+  `<p class="sk">The plan</p><h2>What we will do, and when</h2><div class="sbody s3c">${[1,2,3].map(h=>{const it=r.gaps.filter(g=>g.hz===h).slice(0,4);return`<div class="scard"><h3>${HZ[h]}</h3>${it.length?it.map(g=>`<p>${esc(g.sh)}<br><small>${esc(g.ow)} · ${EF[g.ef]}</small></p>`).join(''):'<p style="color:var(--mute)">Nothing open.</p>'}</div>`}).join('')}</div>`,
+  `<p class="sk">The investment case</p><h2>Closing the top three gaps</h2><div class="sbody s2c"><div style="display:grid;gap:calc(var(--u)*2.4)"><div><p class="sk">Maturity score</p><div class="sbig"><s>${p0.o}</s>→<em>${p1.o}</em></div></div><div><p class="sk">Percentile among peers</p><div class="sbig"><s>${ordinal(p0.opr)}</s>→<em>${ordinal(p1.opr)}</em></div></div><div><p class="sk">Position</p><div class="sbig" style="font-size:calc(var(--u)*3)">${p0.q===p1.q?`<span>${QZ[p0.q][0]}</span><s style="font-size:.6em">unchanged</s>`:`<s>${QZ[p0.q][0]}</s>→<em>${QZ[p1.q][0]}</em>`}</div></div></div><div style="display:grid;gap:calc(var(--u)*1.4)">${top.map(g=>`<p><b style="color:#fff">${esc(g.sh)}</b><br><small style="font-size:calc(var(--u)*1.2);color:var(--mute)">${esc(g.ow)} · ${EF[g.ef]} · ${HZ[g.hz]}</small></p>`).join('')}</div></div>`,
+  `<p class="sk">Decisions we need</p><h2>What we are asking the board</h2><div class="sbody" style="grid-template-columns:1fr;align-content:center"><ol class="sol">${top.length?`<li>Approve accountable owners for the top three actions: ${esc([...new Set(top.map(g=>g.ow))].join(', '))}.</li>`:''}${big?`<li>Fund the largest structural gap: ${esc(big.sh)}.</li>`:''}<li>Set a target of Level ${nl} (${(nl-1)*20}+) within two quarters, measured with this assessment.</li><li>Re-assess quarterly and report progress against peers.</li></ol></div>`];
+  return`<div class="dtop"><span>AI security maturity · ${org}</span><span id="dpg" aria-live="polite">1 / 7</span><span class="btns"><button id="dPrint">Print</button><button id="dClose" aria-label="Close presentation">Close ✕</button></span></div>
+  <div class="dsl" id="dsl" tabindex="0">${sl.map((h,i)=>`<div class="slw"><section class="slide" aria-label="Slide ${i+1} of 7">${h}${foot(i+1)}</section></div>`).join('')}</div>
+  <div class="dnav"><button id="dPrev" aria-label="Previous slide">←</button><button id="dNext" aria-label="Next slide">→</button></div>`}
+function openDeck(from){const r=calc();if(r.scored<6)return;DECK_FROM=from||document.activeElement;
+  const d=document.createElement('div');d.id='deck';d.className='deck hx';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Board presentation');d.innerHTML=deckHTML(r);document.body.appendChild(d);
+  document.documentElement.classList.add('deck-open');position($('#dFig'),r);const sl=$('#dsl');DI=0;sl.addEventListener('scroll',()=>{clearTimeout(DST);DST=setTimeout(()=>{DI=Math.round(sl.scrollLeft/sl.clientWidth);$('#dpg').textContent=`${DI+1} / 7`},140)},{passive:true});sl.focus({preventScroll:true})}
+function closeDeck(){const d=$('#deck');if(!d)return;d.remove();document.documentElement.classList.remove('deck-open');if(DECK_FROM&&DECK_FROM.focus)DECK_FROM.focus()}
+function deckGo(n){const sl=$('#dsl');if(!sl)return;const i=DI=Math.max(0,Math.min(6,DI+n));clearTimeout(DST);sl.scrollTo({left:i*sl.clientWidth,behavior:RM()?'auto':'smooth'});$('#dpg').textContent=`${i+1} / 7`}
+document.addEventListener('keydown',e=>{const dk=$('#deck');if(!dk)return;const k=e.key;
+  if(k==='Tab'){const f=[...dk.querySelectorAll('button,[tabindex="0"]')];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();return}
+  if(k==='Escape'){e.preventDefault();closeDeck()}else if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.id==='dsl')){e.preventDefault();deckGo(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();deckGo(-1)}else if(k==='Home'){e.preventDefault();deckGo(-9)}else if(k==='End'){e.preventDefault();deckGo(9)}},true);
+async function snapshot(){
+  const r=calc(),c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d'),F='Inter, system-ui, "Segoe UI", Arial, sans-serif';
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+  g.fillStyle='#0A0A0A';g.fillRect(0,0,1200,630);
+  let rg=g.createRadialGradient(120,-80,0,120,-80,720);rg.addColorStop(0,'rgba(51,70,156,.65)');rg.addColorStop(1,'rgba(51,70,156,0)');g.fillStyle=rg;g.fillRect(0,0,1200,630);
+  rg=g.createRadialGradient(1220,720,0,1220,720,620);rg.addColorStop(0,'rgba(224,122,63,.38)');rg.addColorStop(1,'rgba(224,122,63,0)');g.fillStyle=rg;g.fillRect(0,0,1200,630);
+  g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=1;for(let x=0;x<1200;x+=48){g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,630);g.stroke()}for(let y=0;y<630;y+=48){g.beginPath();g.moveTo(0,y+.5);g.lineTo(1200,y+.5);g.stroke()}
+  g.fillStyle='#A6ACB9';g.font=`600 17px ${F}`;g.fillText(`AI security maturity · Confidential · ${new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}`,64,72);
+  if(S.p.org){g.fillStyle='#F4F5F7';g.font=`600 24px ${F}`;g.fillText(S.p.org.slice(0,48),64,110)}
+  const cx=230,cy=340,R0=130,a0=.75*Math.PI,a1=a0+1.5*Math.PI;g.lineCap='round';g.lineWidth=20;g.strokeStyle='rgba(255,255,255,.1)';g.beginPath();g.arc(cx,cy,R0,a0,a1);g.stroke();
+  const lg=g.createLinearGradient(cx-R0,cy+R0,cx+R0,cy-R0);lg.addColorStop(0,'#4B5FD0');lg.addColorStop(.55,'#9DABF2');lg.addColorStop(1,'#F08A4B');g.strokeStyle=lg;g.beginPath();g.arc(cx,cy,R0,a0,a0+1.5*Math.PI*r.o/100);g.stroke();
+  const tk=v=>{const a=a0+1.5*Math.PI*v/100;g.lineWidth=3;g.strokeStyle='#fff';g.beginPath();g.moveTo(cx+(R0-22)*Math.cos(a),cy+(R0-22)*Math.sin(a));g.lineTo(cx+(R0+22)*Math.cos(a),cy+(R0+22)*Math.sin(a));g.stroke()};tk(r.bo);
+  g.textAlign='center';g.fillStyle='#fff';g.font=`700 104px ${F}`;g.fillText(String(r.o),cx,cy+30);g.fillStyle='#A6ACB9';g.font=`500 18px ${F}`;g.fillText('out of 100',cx,cy+62);g.fillStyle='#F4F5F7';g.font=`600 18px ${F}`;g.fillText(`Level ${r.lvl[0]} · ${r.lvl[1]}`,cx,cy+150);g.textAlign='left';
+  const wrap=(t,x,y,w,lh)=>{const ws=t.split(' ');let line='',yy=y;for(const wd of ws){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>w&&line){g.fillText(line,x,yy);line=wd;yy+=lh}else line=tt}g.fillText(line,x,yy);return yy};
+  g.fillStyle='#fff';g.font=`700 38px ${F}`;let y=wrap(verdict(r),470,178,670,44);
+  g.fillStyle='#D5D8DF';g.font=`500 19px ${F}`;y=wrap(`${ordinal(r.opr)} percentile among peers · peer median ${r.bo} · ${QZ[quad(r.ex,r.o)][0]}`,470,y+40,670,26);
+  const ds=r.dom.filter(d=>!d.out);let yy=Math.max(y+40,320);const rowH=Math.min(24,(560-yy)/ds.length);
+  ds.forEach(d=>{const[cl]=STS(d),col={ahead:'#8C9DF0',par:'#8A909E',behind:'#F08A4B',crit:'#FF5A6E',na:'#555'}[cl];g.fillStyle='#A6ACB9';g.font=`500 14px ${F}`;g.fillText(d.s,470,yy+10);
+    g.fillStyle='rgba(255,255,255,.1)';g.fillRect(620,yy,460,8);g.fillStyle=col;g.fillRect(620,yy,460*(d.v||0)/100,8);if(d.bm!=null){g.fillStyle='#fff';g.fillRect(620+460*d.bm/100-1,yy-4,2,16)}g.fillStyle='#fff';g.font=`700 14px ${F}`;g.fillText(d.v==null?'—':String(d.v),1092,yy+10);yy+=rowH});
+  g.fillStyle='#6F7684';g.font=`500 14px ${F}`;g.fillText(`Self-assessment, not an audit · Benchmark ${BV} · white tick: peer median`,64,598);
+  c.toBlob(b=>{if(b)saveBlob('ai-security-snapshot.png',b)},'image/png')}
 function copy(t,msg){const n=$('#note'),fail=()=>n.textContent='Copy was blocked by this browser.';try{navigator.clipboard.writeText(t).then(()=>n.textContent=msg,fail)}catch(e){fail()}}
-function sumPlain(r){return[`AI Security Maturity${S.p.org?': '+S.p.org:''}`,'','Key findings',...findings(r).map(t=>'• '+t),'','Score by domain (organization / peer median)',...r.dom.map(d=>`• ${d.n}: ${d.v??'—'} / ${d.bm}`),'','Priority actions',...r.gaps.slice(0,6).map((g,i)=>`${i+1}. ${g.r}`),'','Informational self-assessment based on self-reported answers. Not an audit, certification or professional advice. Peer benchmark is an indicative estimate from third-party surveys.'].join('\n')}
+function sumPlain(r){return[`AI Security Maturity${S.p.org?': '+S.p.org:''}`,'','Key findings',...findings(r).map(t=>'• '+t),'','Score by domain (organization / peer median)',...r.dom.map(d=>`• ${d.n}: ${d.v??'—'} / ${d.bm??'—'}`),'','Priority actions',...r.gaps.slice(0,6).map((g,i)=>`${i+1}. ${g.r}`),'','Informational self-assessment based on self-reported answers. Not an audit, certification or professional advice. Peer benchmark is an indicative estimate from third-party surveys.'].join('\n')}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -657,19 +1115,28 @@ document.addEventListener('click',e=>{
   if(b.id==='theme'){theme={auto:'light',light:'dark',dark:'auto'}[theme];try{localStorage.setItem(TK,theme)}catch(x){}applyTheme();return}
   if(b.id==='home')return show('intro');
   if(b.dataset.act==='start'){S=blank();return show('profile')}
-  if(b.dataset.q){const q=b.dataset.q,v=b.dataset.v;S.a[q]=v;save();const y=window.scrollY;renderQuiz();head();window.scrollTo(0,y);const f=document.querySelector(`[data-q="${q}"][data-v="${v}"]`);if(f)f.focus({preventScroll:true});return}
+  if(b.dataset.act==='present')return openDeck(b);
+  if(b.dataset.act==='snap')return snapshot();
+  if(b.id==='dClose')return closeDeck();
+  if(b.id==='dPrev')return deckGo(-1);
+  if(b.id==='dNext')return deckGo(1);
+  if(b.id==='dPrint'){if(inFrame)toast('Printing works in the downloaded file or the public link.');else window.print();return}
+  if(b.dataset.q){if(SUPPRESS){SUPPRESS=false;return}commit(b.dataset.q,b.dataset.v);return}
+  if(b.dataset.wp){const g=calc().gaps,pick={top3:g.slice(0,3).map(x=>x.id),quick:g.filter(x=>x.ef==='L').map(x=>x.id),d30:g.filter(x=>x.hz===1).map(x=>x.id),clear:[]}[b.dataset.wp]||[];document.querySelectorAll('[data-wi]').forEach(x=>x.checked=pick.includes(x.dataset.wi));wiRender();return}
   if(b.dataset.go)return show(b.dataset.go);
   switch(b.id){
     case 'go':if(S.demo)S=blank();show('profile');break;
-    case 'resume':show(answered()>=Q.length?'report':'quiz');break;
+    case 'resume':show(answered()>=VQ().length?'report':'quiz');break;
     case 'demo':S={...JSON.parse(JSON.stringify(DEMO)),step:0,view:'report',demo:true};show('report');break;
-    case 'pNext':S.step=0;show('quiz');break;
-    case 'qBack':if(S.step>0){S.step--;show('quiz')}else show('profile');break;
-    case 'qNext':if(S.step<D.length-1){S.step++;show('quiz')}else show('report');break;
+    case 'pNext':S.p.mode='full';S.step=0;S.ins=null;S.fill=false;show('quiz');break;
+    case 'pQuick':S.p.mode='quick';S.step=0;S.ins=null;S.fill=false;show('quiz');break;
+    case 'goFull':{S.p.mode='full';S.demo=false;const qs=VQ(),i=qs.findIndex(q=>S.a[q.id]==null);S.step=i<0?0:i;S.ins=null;S.fill=true;show('quiz');break}
+    case 'qBack':back();break;
+    case 'qNext':next();break;
     case 'cpSum':copy(sumPlain(calc()),'Executive summary copied.');break;
     case 'cpJson':copy(JSON.stringify({p:S.p,a:S.a}),'Results copied as JSON.');break;
     case 'print':{let f=true;try{f=window.self!==window.top}catch(x){}if(f)$('#note').textContent='Printing works in the downloaded HTML file. Here, copy the summary instead.';else window.print();break}
-    case 'edit':S.demo=false;S.step=0;show('quiz');break;
+    case 'edit':S.demo=false;S.step=0;S.ins=null;S.fill=false;show('quiz');break;
     case 'reset':S=blank();try{localStorage.removeItem(K)}catch(x){}show('intro');break;
     case 'doImp':try{const t=$('#imp').value;if(t.length>20000)throw 0;const j=JSON.parse(t);const c=clean(j);if(!Object.keys(c.a).length||!c.p.ind||!c.p.size||!c.p.foot)throw 0;S={...blank(),...c,view:'report'};save();show('report')}catch(x){$('#note').textContent='That JSON could not be read, or it is not a valid set of results.'}break;
   }
@@ -677,12 +1144,25 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#method"]');if(a){e.preventDefault();const m=$('#method');m.open=true;m.scrollIntoView({behavior:'smooth'})}});
 document.addEventListener('keydown',e=>{
   if(S.view!=='quiz'||e.metaKey||e.ctrlKey||e.altKey||(e.target.matches&&e.target.matches('input,textarea')))return;
-  const k=e.key.toLowerCase(),m={'0':'0','1':'1','2':'2','3':'3','4':'4','d':'dk','n':'na'},qs=Q.filter(q=>q.d===D[S.step].id);
-  if(m[k]!=null){const fq=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.q:null;const q=(fq&&qs.find(x=>x.id===fq))||qs.find(x=>S.a[x.id]==null)||qs[qs.length-1];
-    e.preventDefault();S.a[q.id]=m[k];save();const y=window.scrollY;renderQuiz();head();window.scrollTo(0,y);const f=document.querySelector(`[data-q="${q.id}"][data-v="${m[k]}"]`);if(f)f.focus({preventScroll:true});return}
-  if(k==='enter'&&!(e.target.closest&&e.target.closest('button,a,summary'))&&qs.every(q=>S.a[q.id]!=null)){e.preventDefault();$('#qNext').click()}
+  const k=e.key.toLowerCase(),m={'0':'0','1':'1','2':'2','3':'3','4':'4','d':'dk','n':'na'},q=VQ()[S.step];
+  if(m[k]!=null&&!S.ins&&q){e.preventDefault();commit(q.id,m[k]);const f=$(`#qCard [data-v="${m[k]}"]`);if(f)f.focus({preventScroll:true});return}
+  const st=e.target.closest&&e.target.closest('.stop');
+  if(st&&(k==='arrowright'||k==='arrowleft')){e.preventDefault();const all=[...document.querySelectorAll('#qCard .stop')],i=all.indexOf(st),t=all[Math.max(0,Math.min(all.length-1,i+(k==='arrowright'?1:-1)))];t.focus();preview(t.dataset.q,t.dataset.v);return}
+  if(k==='enter'&&!(e.target.closest&&e.target.closest('button,a,summary'))){const n=$('#qNext');if(n&&!n.disabled){e.preventDefault();next()}}
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&t.name in S.p){S.p[t.name]=t.value;save();$('#pNext').disabled=!(S.p.ind&&S.p.size&&S.p.foot)}});
+document.addEventListener('pointerover',e=>{const st=e.target.closest&&e.target.closest('#qCard .stop');if(st&&e.pointerType==='mouse')preview(st.dataset.q,st.dataset.v)});
+document.addEventListener('pointerout',e=>{const st=e.target.closest&&e.target.closest('#qCard .stops');if(st&&e.pointerType==='mouse'&&!st.contains(e.relatedTarget))preview(st.querySelector('.stop').dataset.q,null)});
+document.addEventListener('focusin',e=>{const st=e.target.closest&&e.target.closest('#qCard .stop');let fv=false;try{fv=st&&st.matches(':focus-visible')}catch(x){}if(st&&fv)preview(st.dataset.q,st.dataset.v)});
+/* touch: slide a finger along the dial, release to choose */
+const stopAt=x=>[...document.querySelectorAll('#qCard .stop')].reduce((b,el)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x);return!b||d<b.d?{el,d}:b},null)?.el;
+document.addEventListener('pointerdown',e=>{if(e.button>0)return;const d=e.target.closest&&e.target.closest('#dial');if(d)DRAG={x:e.clientX,moved:false,d}});
+document.addEventListener('pointermove',e=>{if(!DRAG)return;if(Math.abs(e.clientX-DRAG.x)>(e.pointerType==='mouse'?6:10))DRAG.moved=true;if(DRAG.moved){const el=stopAt(e.clientX),r=DRAG.d.getBoundingClientRect(),x=Math.max(r.width*.1,Math.min(r.width*.9,e.clientX-r.left));DRAG.d.classList.add('drag');if(el){DRAG.el=el;preview(el.dataset.q,el.dataset.v);setThumb(+el.dataset.v,x)}}});
+document.addEventListener('pointerup',()=>{if(DRAG){DRAG.d.classList.remove('drag');if(DRAG.moved&&DRAG.el){SUPPRESS=true;setTimeout(()=>SUPPRESS=false,350);commit(DRAG.el.dataset.q,DRAG.el.dataset.v)}}DRAG=null});
+document.addEventListener('pointercancel',()=>{if(DRAG)DRAG.d.classList.remove('drag');DRAG=null});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.wi)wiRender()});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.type==='radio'&&t.name in S.p){S.p[t.name]=t.value;if(t.name==='foot'){S.p.scope={...DEFSCOPE[t.value]};scopeChips()}save();modeState()}
+  if(t.type==='checkbox'&&t.name==='scope'){S.p.scope={...scopeOf(S.p),[t.value]:t.checked};save();modeState()}});
 document.addEventListener('input',e=>{if(e.target.id==='org'){S.p.org=e.target.value;save()}});
 $('#termsBody').innerHTML=LEGAL;
 /* theme: auto / light / dark, remembered per browser */
